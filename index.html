@@ -561,7 +561,7 @@ body[data-b="run"] .figdance{animation:dance .9s ease-in-out infinite}
       <p>Pro Putzen gibt es einen Sticker. Ist eine Albumseite voll, gibt es einen goldenen Zahn. <button class="infobtn" data-info="sticker" aria-label="Mehr zu Stickern">i</button></p>
       <div class="songs">
         <strong>Eigene Lieder <button class="infobtn" data-info="songs" aria-label="Mehr zu eigenen Liedern">i</button></strong>
-        <p>Eigene MP3s hinzufügen. Lange Lieder kürzt die App automatisch auf 2 Minuten.</p>
+        <p>Eigene Lieder hinzufügen, zum Beispiel MP3, M4A oder MP4. Lange Lieder kürzt die App automatisch auf 2 Minuten.</p>
         <label class="big sun filebtn" for="p-song">Lieder hinzufügen<input type="file" id="p-song" multiple hidden></label>
         <p id="song-msg" aria-live="polite" style="font-weight:800;color:var(--mint)"></p>
         <ul class="songlist" id="songlist"></ul>
@@ -577,6 +577,13 @@ body[data-b="run"] .figdance{animation:dance .9s ease-in-out infinite}
         <strong>Sticker verwalten</strong>
         <p>Sticker nachtragen oder den letzten wieder wegnehmen.</p>
         <div class="stkrows" id="stkrows"></div>
+      </div>
+      <div class="stkadm">
+        <strong>Sicherung <button class="infobtn" data-info="backup" aria-label="Mehr zur Sicherung">i</button></strong>
+        <p>Alles in eine Datei speichern: Personen, Figuren, Sticker und Lieder. Auf einem anderen Gerät einfach wieder laden.</p>
+        <div class="adjrow"><button class="big sun" id="bk-save">Sicherung speichern</button><label class="big" for="bk-file" style="cursor:pointer">Sicherung laden<input type="file" id="bk-file" hidden></label></div>
+        <div id="bk-confirm" hidden style="background:#fff4cf;border:3px solid var(--ink);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px"><b id="bk-ask"></b><div class="adjrow"><button class="big primary" id="bk-yes">Ja, laden</button><button class="big" id="bk-no">Abbrechen</button></div></div>
+        <p id="bk-msg" aria-live="polite" style="font-weight:800;color:var(--mint)"></p>
       </div>
     </div>
   </section>
@@ -2181,7 +2188,7 @@ function renderSongs(){
 async function addSongsFrom(e){
   const om=$('#o-music');if(om)om.hidden=true;
   const all=[...e.target.files],files=all.filter(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|aac|wav|ogg|oga|flac|mp4)$/i.test(f.name));
-  if(all.length&&!files.length){e.target.value='';songMsg('Das ist leider kein Lied. Bitte eine MP3-Datei wählen.',true);return}
+  if(all.length&&!files.length){e.target.value='';songMsg('Das ist leider kein Lied. Bitte eine Musikdatei wählen, zum Beispiel MP3, M4A oder MP4.',true);return}
   e.target.value='';let added=0,dup=0;
   for(const f of files){
     const name=f.name.replace(/\.[^.]+$/,'');
@@ -2200,7 +2207,7 @@ function renderHomeMusic(){
   if(OWN.length){sub.textContent=(OWN.length===1?'1 Lied ist bereit.':OWN.length+' Lieder sind bereit.')+' Beim Putzen läuft eure Musik.';
     list.innerHTML=OWN.slice(0,4).map(s=>`<span class="mc-chip">♪ ${esc(s.name)}</span>`).join('')+(OWN.length>4?`<span class="mc-chip">+${OWN.length-4}</span>`:'');
     lb.firstChild.textContent='♪ Mehr Lieder'}
-  else{sub.textContent='Lade deine Lieblingslieder hoch. Die App macht daraus automatisch 2-Minuten-Putzlieder.';list.innerHTML='';lb.firstChild.textContent='♪ Lieder hinzufügen'}
+  else{sub.textContent='Lade deine Lieblingslieder hoch, zum Beispiel MP3, M4A oder MP4. Die App macht daraus automatisch 2-Minuten-Putzlieder.';list.innerHTML='';lb.firstChild.textContent='♪ Lieder hinzufügen'}
 }
 $('#songlist').addEventListener('click',async e=>{
   const p=e.target.closest('[data-play]');
@@ -2257,7 +2264,7 @@ const INFO={
 <li><b>Stickeralbum:</b> Sticker sammeln und frei auf der Seite verschieben. Volle Seiten lassen sich ausdrucken.</li>
 <li><b>Schatzkammer:</b> Für jede volle Albumseite gibt es einen goldenen Zahn.</li>
 <li><b>Eltern-Bereich:</b> Knopf unten gedrückt halten. Dort festlegen, wer mitputzt, und Sticker, eigene Lieder und Figuren einstellen.</li></ul>
-<p>Alles bleibt nur auf diesem Gerät gespeichert. Es gibt kein Konto und keine Werbung.</p>`],
+<p>Alles bleibt nur auf diesem Gerät gespeichert. Es gibt kein Konto und keine Werbung. Mit „Sicherung speichern“ im Eltern-Bereich nimmst du alles auf ein anderes Gerät mit.</p>`],
  putzen:['So wird geputzt',`<p>Die 2 Minuten sind in 6 Bereiche zu je 20 Sekunden geteilt.</p>
 <ul><li><b>Blau:</b> Diese Zähne jetzt putzen.</li><li><b>Gelb:</b> Kommt noch.</li><li><b>Weiß:</b> Schon sauber.</li></ul>
 <p>Vorher antippen, ob es das Morgen- oder Abend-Putzen ist. Mit „Pause“ hält alles an, mit „Aufhören“ beginnt es wieder von vorne. Mit ♪ die Musik aus- und einschalten, mit › zum nächsten Lied.</p>`],
@@ -2274,11 +2281,19 @@ const INFO={
 <li><b>+ Person dazu:</b> Eine neue Person kommt mit einer eigenen Figur dazu.</li>
 <li><b>Sticker löschen:</b> Löscht alle Sticker dieser Person. Zweimal tippen.</li>
 <li><b>Entfernen:</b> Nimmt die Person ganz heraus, mit allen Stickern. Zweimal tippen.</li></ul>`],
+ backup:['Sicherung',`<p>Die App speichert alles nur auf diesem Gerät und in diesem Browser. Mit einer Sicherung nimmst du alles mit auf ein anderes Gerät.</p>
+<ul><li><b>Sicherung speichern:</b> Packt Personen, Figuren, Sticker, goldene Zähne und Lieder in eine Datei. Sie landet in den Downloads bzw. in „Dateien“.</li>
+<li><b>Sicherung laden:</b> Auf dem anderen Gerät die App öffnen, in den Eltern-Bereich gehen, „Sicherung laden“ tippen und die Datei wählen. Die Datei kannst du dir zum Beispiel per E-Mail oder Messenger schicken.</li>
+<li><b>Zwei Handys, gleiche Personen</b> (zum Beispiel Mama und Papa): Die Sicherung wird zusammengelegt. Sticker, Lieder und Figuren von beiden Handys bleiben erhalten.</li>
+<li>Sind auf dem Gerät andere Personen, ersetzt die Sicherung alles. Die App fragt vorher nach.</li>
+<li>Tipp: Ab und zu eine Sicherung speichern. Dann ist nichts verloren, falls der Browser-Speicher gelöscht wird.</li></ul>`],
  sticker:['Sticker und goldene Zähne',`<ul><li><b>Sticker pro Tag:</b> 1 pro Tag, 2 pro Tag (morgens und abends) oder bei jedem Putzen einer.</li>
 <li><b>Sticker bis zum goldenen Zahn:</b> So viele Sticker passen auf eine Albumseite. Ist sie voll, gibt es einen goldenen Zahn.</li>
 <li><b>Sticker verwalten:</b> Mit „+1“ einen Sticker nachtragen, zum Beispiel wenn ohne App geputzt wurde. Mit „−1“ den letzten wieder wegnehmen.</li>
 <li>Alle Sticker einer Person löschen geht oben bei „Wer putzt mit?“.</li></ul>`],
- songs:['Eigene Lieder',`<ul><li>„Lieder hinzufügen“ antippen und eine oder mehrere MP3-Dateien wählen. Am Handy findest du sie meist unter „Dateien“.</li>
+ songs:['Eigene Lieder',`<ul><li>„Lieder hinzufügen“ antippen und eine oder mehrere Musikdateien wählen. Am Handy findest du sie meist unter „Dateien“.</li>
+<li><b>Diese Formate gehen:</b> MP3, M4A (zum Beispiel aus dem iTunes Store), AAC, WAV, OGG, FLAC und auch MP4-Videos. Bei Videos nimmt die App nur den Ton. Am schnellsten und zuverlässigsten sind MP3 und M4A, große Videos brauchen am Handy länger.</li>
+<li><b>Wo bekomme ich Lieder?</b> Legal und ohne Kopierschutz zum Beispiel im iTunes Store oder bei Amazon als MP3-Download, meist um 1 € pro Lied. Am einfachsten am Computer kaufen, dann liegt das Lied als Datei bereit.</li>
 <li>Lieder über 2 Minuten kürzt die App auf die mittleren 2 Minuten, mit weichem Ein- und Ausblenden.</li>
 <li>Mit ▶ ein Lied anhören. Das zuletzt angehörte Lied läuft beim nächsten Putzen zuerst.</li>
 <li>Mit „Entfernen“ ein Lied löschen.</li></ul>
@@ -2302,6 +2317,55 @@ function noteSVG(k,c){
 document.querySelectorAll('[data-note]').forEach(el=>{el.innerHTML=noteSVG(+el.dataset.note,el.dataset.c)});
 (function(){const box=$('#fnotes');if(!box)return;const cols=['#ff5c8a','#7fd3f5','#ffc93c','#b98cf5','#8fe0b0','#ffb37a'];
   box.innerHTML=[6,16,26,70,80,90,11,85].map((x,i)=>`<span class="fnote" style="--x:${x}%;--d:${(i*0.42).toFixed(2)}s;--dx:${(i%2?1:-1)*(20+i*6)}px;--r:${(i%2?1:-1)*25}deg">${noteSVG(i%2,cols[i%cols.length])}</span>`).join('')})();
+
+function bkMsg(t,bad){const m=$('#bk-msg');m.textContent=t;m.style.color=bad?'#b8324f':'var(--mint)'}
+$('#bk-save').addEventListener('click',async()=>{
+  try{
+    bkMsg('Sicherung wird erstellt …');
+    const pack=async r=>({id:r.id,name:r.name,added:r.added,v:r.v,w:r.w,h:r.h,type:(r.blob&&r.blob.type)||'',data:b64(new Uint8Array(await r.blob.arrayBuffer()))});
+    const songs=[];for(const r of OWN)songs.push(await pack(r));
+    const figs=[];for(const id of Object.keys(CUST))figs.push(await pack(CUST[id].rec));
+    const data={app:'shakashaka',version:1,created:new Date().toISOString(),state:S,songs,figs};
+    const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+    const d=new Date(),nm='ShakaShaka-Sicherung-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';
+    await (await ensureDL()).save({filename:nm,data:blob});
+    bkMsg('Gespeichert als „'+nm+'“. Die Datei ist jetzt in deinen Downloads bzw. Dateien.');
+  }catch(e){bkMsg('Die Sicherung konnte nicht gespeichert werden. Bitte nochmal versuchen.',true)}
+});
+let bkData=null;
+$('#bk-file').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());
+    if(!d||d.app!=='shakashaka'||!d.state||!Array.isArray(d.state.kids))throw 0;
+    bkData=d;const n=d.state.kids.length,st=d.state.kids.reduce((a,k)=>a+((k.stickers||[]).length),0);
+    const info='Diese Sicherung enthält '+(n===1?'1 Person':n+' Personen')+', '+st+' Sticker, '+((d.songs||[]).length===1?'1 Lied':(d.songs||[]).length+' Lieder')+' und '+((d.figs||[]).length===1?'1 eigene Figur':(d.figs||[]).length+' eigene Figuren')+'. ';
+    d._mode=bkMode(d);
+    $('#bk-ask').textContent=info+(d._mode==='merge'?'Sie wird mit diesem Gerät zusammengelegt: Neue Sticker, Lieder und Figuren kommen dazu, nichts geht verloren. Jetzt laden?':d._mode==='fresh'?'Jetzt laden?':'Achtung: Die Personen sind andere als auf diesem Gerät. Die Sicherung ersetzt darum alles, was jetzt hier ist. Wirklich laden?');
+    $('#bk-confirm').hidden=false;bkMsg('');
+  }catch(err){bkData=null;bkMsg('Das ist keine Shaka-Shaka-Sicherung. Bitte die Datei „ShakaShaka-Sicherung-….json“ wählen.',true)}
+});
+$('#bk-no').addEventListener('click',()=>{bkData=null;$('#bk-confirm').hidden=true});
+function bkMode(d){
+  const empty=!S.kids.some(k=>(k.stickers||[]).length)&&!OWN.length&&!Object.keys(CUST).length;
+  if(empty)return 'fresh';
+  const a=S.kids.map(k=>(k.name||'').trim().toLowerCase()),b=d.state.kids.map(k=>(k.name||'').trim().toLowerCase());
+  return a.length===b.length&&a.every((x,i)=>x===b[i])?'merge':'replace';
+}
+$('#bk-yes').addEventListener('click',async()=>{
+  const d=bkData;if(!d)return;$('#bk-confirm').hidden=true;bkMsg('Sicherung wird geladen …');
+  try{
+    const unpack=r=>Object.assign({},r,{blob:new Blob([unb64(r.data)],{type:r.type||''}),data:undefined,cloud:false});
+    const merge=d._mode==='merge';
+    if(!merge){for(const r of (await DB.all())||[])await DB.del(r.id);for(const r of (await FDB.all())||[])await FDB.del(r.id)}
+    const haveS=new Set(merge?OWN.map(r=>songKey(r.name)):[]),haveF=new Set(merge?Object.keys(CUST):[]);
+    for(const r of d.songs||[]){if(haveS.has(songKey(r.name)))continue;const x=unpack(r);delete x.data;await DB.put(x)}
+    for(const r of d.figs||[]){if(haveF.has(r.id))continue;const x=unpack(r);delete x.data;await FDB.put(x)}
+    const st=d.state;delete st._mode;
+    S=merge?mergeState(S,st):st;S.updated=Date.now();localStorage.setItem(KEY,JSON.stringify(S));
+    bkMsg('Fertig! Die App startet neu …');setTimeout(()=>location.reload(),900);
+  }catch(err){bkMsg('Beim Laden ist etwas schiefgegangen. Bitte nochmal versuchen.',true)}
+});
 
 icons();
 go('home');
