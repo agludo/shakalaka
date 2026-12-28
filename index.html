@@ -1,5 +1,12 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Shaka Shaka</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Shaka Shaka">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#bfe3e2">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -640,218 +647,254 @@ const IC={
 function icons(root){(root||document).querySelectorAll('[data-ic]').forEach(el=>{el.innerHTML=IC[el.dataset.ic]||''})}
 
 /* ---------- figure drawing ---------- */
-const INK='#7a5246', EYE='#3a2620';
+const INK='#5b3a2c', EYE='#3a2219';
 let CUST={};
-const O=(w=5)=>`stroke="${INK}" stroke-width="${(w*.6).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"`;
-const LN=(w=4,c=EYE)=>`fill="none" stroke="${c}" stroke-width="${(w*.72).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"`;
+const O=(w=5)=>`stroke="${INK}" stroke-width="${(w*.8).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"`;
+const LN=(w=4,c=EYE)=>`fill="none" stroke="${c}" stroke-width="${(w*.8).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"`;
 const PAL={
  rosa:['#ffcfdd','#ff7fa8','#fff0f5'], erdbeer:['#ff8c9c','#f26b80','#ffe3e8'], pfirsich:['#ffd0a8','#f59a5c','#fff1e4'],
  butter:['#fff0b8','#ffcf5c','#fffaf0'], minze:['#bff0dc','#4fc79c','#ecfff7'], himmel:['#c4e4ff','#8ec5f5','#eef7ff'],
  lila:['#dcc8ff','#9a72e8','#f5efff'], orange:['#ffc48f','#f7a35c','#fff3e8'], sand:['#f7d6a0','#e8b571','#fff6e8'], nacht:['#7487b3','#5a6b94','#ffffff'], grau:['#d3cbc7','#9b8f8a','#f5f1ef'],
- avocado:['#8cc970','#6aa84f','#e6f7bf'], weiss:['#fffdf6','#e3cbae','#ffffff']
+ avocado:['#8cc970','#6aa84f','#e6f7bf'], weiss:['#fffdf6','#e3cbae','#ffffff'], nachtlila:['#a597cf','#75689f','#e8e0f8'], vanille:['#f8e7c9','#dcb98a','#fff6e6'],
+ braun:['#c8936a','#9c6a48','#f3dcc2'], creme:['#f3dcc0','#74483a','#fff6ea'], salbei:['#bcdca8','#8cbf7f','#e4f3d8']
 };
 const SPRINK=[['#7fd3f5',64,62,-30],['#ffe36b',128,60,25],['#b98cf5',54,96,60],['#7fd3f5',140,96,-50],['#fff',96,50,10],['#ffe36b',118,98,-20],['#fff',76,94,40],['#b98cf5',112,60,70]];
+const SIT=(m,d,l,paw)=>`<ellipse cx="66" cy="180" rx="17" ry="10" fill="${paw||m}" ${O(4)}/><ellipse cx="134" cy="180" rx="17" ry="10" fill="${paw||m}" ${O(4)}/>
+  <path d="M60 150 C58 128 74 116 100 116 C126 116 142 128 140 150 C140 174 128 188 100 188 C72 188 60 174 60 150Z" fill="${m}" ${O()}/>
+  ${l?`<ellipse cx="100" cy="160" rx="22" ry="18" fill="${l}"/>`:''}
+  <path d="M88 162 V186 M112 162 V186" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>`;
+const GILL=(x,y,a,L,c,v)=>{const n=3,W=t=>5+9*Math.sin(Math.PI*Math.min(1,t*1.12));let top='',bot='';
+  for(let i=1;i<=n;i++){const t0=(i-1)/n,t1=i/n,tm=(t0+t1)/2;top+=` Q${(L*tm).toFixed(1)} ${(-W(tm)-5).toFixed(1)} ${(L*t1).toFixed(1)} ${(-W(t1)*(i<n?1:0)).toFixed(1)}`;}
+  for(let i=n;i>=1;i--){const t0=(i-1)/n,t1=i/n,tm=(t0+t1)/2;bot+=` Q${(L*tm).toFixed(1)} ${(W(tm)+5).toFixed(1)} ${(L*t0).toFixed(1)} ${(W(t0)).toFixed(1)}`;}
+  let fr='';for(let i=1;i<n;i++){const t=i/n;fr+=`M${(L*t-3).toFixed(1)} 0 l5 ${(-W(t)*.7).toFixed(1)} M${(L*t-3).toFixed(1)} 0 l5 ${(W(t)*.7).toFixed(1)} `}
+  return `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 ${-W(0)}${top}${bot}Z" fill="${c}" ${O(4)}/><path d="M4 -2 Q${L*.5} -5 ${L-8} -3 M8 4 Q${L*.5} 6 ${L-12} 4" fill="none" stroke="${v}" stroke-width="3" stroke-linecap="round" opacity=".75"/></g>`};
+const FLUFF=(cx,cy,rx,ry,n,b,a0=0)=>{let d='';for(let i=0;i<=n;i++){const a=a0+i*2*Math.PI/n,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);if(!i){d+=`M${x.toFixed(1)} ${y.toFixed(1)}`;continue}const am=a-Math.PI/n;d+=` Q${(cx+(rx+b*2)*Math.cos(am)).toFixed(1)} ${(cy+(ry+b*2)*Math.sin(am)).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`}return d+'Z'};
+const FLUFFTOP=(cx,cy,rx,ry,ryb,n,b)=>{let d=`M${cx-rx} ${cy}`;for(let i=1;i<=n;i++){const a=Math.PI+i*Math.PI/n,am=a-Math.PI/(2*n),x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);d+=` Q${(cx+(rx+b*2)*Math.cos(am)).toFixed(1)} ${(cy+(ry+b*2)*Math.sin(am)).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`}return d+` A${rx} ${ryb} 0 0 1 ${cx-rx} ${cy}Z`};
+const SIT2=(m,d,l,paw,noArms)=>`<path d="M70 126 C58 144 56 168 64 182 H136 C144 168 142 144 130 126Z" fill="${m}" ${O()}/>
+  ${l?`<ellipse cx="100" cy="158" rx="21" ry="19" fill="${l}"/>`:''}
+  ${noArms?'':`<path d="M75 138 C70 150 70 162 73 172 M125 138 C130 150 130 162 127 172" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>`}
+  <circle cx="78" cy="180" r="14" fill="${paw||m}" ${O()}/><circle cx="122" cy="180" r="14" fill="${paw||m}" ${O()}/>`;
 const SHAPES={
- axolotl:{n:'Axolotl',pal:'rosa',f:[100,110],top:[100,60],neck:[100,156],draw:(m,d,l)=>`
-  <g fill="${d}" ${O(4)}><ellipse cx="45" cy="74" rx="24" ry="10" transform="rotate(-35 45 74)"/><ellipse cx="34" cy="104" rx="24" ry="10"/><ellipse cx="45" cy="134" rx="24" ry="10" transform="rotate(35 45 134)"/>
-  <ellipse cx="155" cy="74" rx="24" ry="10" transform="rotate(35 155 74)"/><ellipse cx="166" cy="104" rx="24" ry="10"/><ellipse cx="155" cy="134" rx="24" ry="10" transform="rotate(-35 155 134)"/></g>
-  <ellipse cx="100" cy="112" rx="60" ry="54" fill="${m}" ${O()}/>
-  <ellipse cx="76" cy="163" rx="13" ry="9" fill="${m}" ${O(4)}/><ellipse cx="124" cy="163" rx="13" ry="9" fill="${m}" ${O(4)}/>
-  <ellipse cx="78" cy="78" rx="12" ry="5" fill="#fff" opacity=".7"/>`},
- capybara:{n:'Capybara',pal:'pfirsich',f:[100,100],mo:144,top:[100,56],neck:[100,168],draw:(m,d,l)=>`
-  <circle cx="58" cy="62" r="13" fill="${d}" ${O()}/><circle cx="142" cy="62" r="13" fill="${d}" ${O()}/>
-  <rect x="38" y="52" width="124" height="122" rx="54" fill="${m}" ${O()}/>
-  <ellipse cx="100" cy="134" rx="34" ry="22" fill="${d}" opacity=".45"/>
-  <ellipse cx="90" cy="128" rx="3.5" ry="4.5" fill="${INK}"/><ellipse cx="110" cy="128" rx="3.5" ry="4.5" fill="${INK}"/>
-  <ellipse cx="70" cy="70" rx="12" ry="5" fill="#fff" opacity=".45" transform="rotate(-25 70 70)"/>`},
- donut:{n:'Donut',pal:'rosa',f:[100,122],top:[100,40],neck:[100,168],draw:(m,d,l)=>`
-  <circle cx="100" cy="106" r="70" fill="#e8b77c" ${O()}/>
-  <circle cx="100" cy="100" r="58" fill="${m}"/>
-  <ellipse cx="66" cy="152" rx="9" ry="11" fill="${m}"/><ellipse cx="128" cy="154" rx="8" ry="10" fill="${m}"/><ellipse cx="148" cy="128" rx="7" ry="9" fill="${m}"/>
-  <circle cx="100" cy="78" r="15" fill="#e8b77c" ${O(4)}/>
-  ${SPRINK.map(([c,x,y,r])=>`<rect x="${x-5}" y="${y-2}" width="10" height="4" rx="2" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`).join('')}
-  <ellipse cx="66" cy="74" rx="10" ry="5" fill="#fff" opacity=".6" transform="rotate(-35 66 74)"/>`},
- flughoernchen:{n:'Flughörnchen',pal:'grau',f:[100,98],top:[100,50],neck:[100,134],draw:(m,d,l)=>`
-  <ellipse cx="158" cy="150" rx="20" ry="40" transform="rotate(35 158 150)" fill="${d}" ${O()}/>
-  <path d="M28 84 Q100 64 172 84 Q182 130 170 172 Q100 186 30 172 Q18 130 28 84Z" fill="${m}" ${O()}/>
-  <ellipse cx="100" cy="154" rx="40" ry="18" fill="${l}"/>
-  <g fill="${l}" ${O(4)}><circle cx="30" cy="86" r="9"/><circle cx="170" cy="86" r="9"/><circle cx="32" cy="170" r="9"/><circle cx="168" cy="170" r="9"/></g>
-  <ellipse cx="66" cy="54" rx="13" ry="18" transform="rotate(-20 66 54)" fill="${m}" ${O()}/><ellipse cx="134" cy="54" rx="13" ry="18" transform="rotate(20 134 54)" fill="${m}" ${O()}/>
-  <ellipse cx="67" cy="57" rx="6" ry="10" transform="rotate(-20 67 57)" fill="#ffc2d1"/><ellipse cx="133" cy="57" rx="6" ry="10" transform="rotate(20 133 57)" fill="#ffc2d1"/>
-  <ellipse cx="100" cy="94" rx="50" ry="42" fill="${m}" ${O()}/>
-  <ellipse cx="100" cy="106" rx="36" ry="22" fill="${l}"/>
-  <ellipse cx="76" cy="68" rx="10" ry="4.5" fill="#fff" opacity=".6" transform="rotate(-25 76 68)"/>`},
- marshmallow:{n:'Marshmallow',pal:'himmel',f:[100,120],top:[100,56],neck:[100,164],draw:(m,d,l)=>`
-  <rect x="46" y="52" width="108" height="124" rx="38" fill="${m}" ${O()}/>
-  <ellipse cx="100" cy="72" rx="46" ry="13" fill="${l}" ${O(3)}/>
-  <ellipse cx="62" cy="112" rx="5" ry="16" fill="#fff" opacity=".6"/>`},
+ axolotl:{n:'Axolotl',pal:'rosa',f:[100,88],top:[100,42],neck:[100,134],draw:(m,d,l)=>`
+  <path d="M126 156 C150 160 170 172 186 192 C160 196 136 186 120 172Z" fill="${m}" ${O()}/>
+  <path d="M134 168 C150 172 164 180 174 190 C156 190 142 184 134 176Z" fill="${d}" opacity=".45"/>
+  ${SIT2(m,d,"#ffe3ec")}
+  ${GILL(60,58,-128,38,d,l)}${GILL(48,76,-158,42,d,l)}${GILL(44,98,174,36,d,l)}
+  ${GILL(140,58,-52,38,d,l)}${GILL(152,76,-22,42,d,l)}${GILL(156,98,6,36,d,l)}
+  <path d="M38 92 C38 56 66 40 100 40 C134 40 162 56 162 92 C162 122 136 136 100 136 C64 136 38 122 38 92Z" fill="${m}" ${O()}/>
+  <ellipse cx="76" cy="56" rx="13" ry="6" fill="#fff" opacity=".7" transform="rotate(-20 76 56)"/>`},
  dumpling:{n:'Dumpling',pal:'weiss',f:[100,130],top:[100,64],neck:[100,172],draw:(m,d,l)=>`
   <path d="M28 150 C28 96 62 60 100 60 C138 60 172 96 172 150 C172 174 150 180 100 180 C50 180 28 174 28 150Z" fill="${m}" ${O()}/>
   <path d="M100 64 C92 74 84 82 74 86 M100 64 C108 74 116 82 126 86 M100 64 L100 84" fill="none" stroke="${d}" stroke-width="3.5" stroke-linecap="round"/>
   <ellipse cx="62" cy="104" rx="10" ry="5" fill="#fff" opacity=".8" transform="rotate(-40 62 104)"/>`},
- avocado:{n:'Avocado',pal:'avocado',f:[100,96],top:[100,32],neck:[100,174],draw:(m,d,l)=>`
+ avocado:{n:'Avocado',ed:28,pal:'avocado',f:[100,96],top:[100,32],neck:[100,174],draw:(m,d,l)=>`
   <ellipse cx="40" cy="128" rx="13" ry="9" fill="${m}" ${O(4)}/><ellipse cx="160" cy="128" rx="13" ry="9" fill="${m}" ${O(4)}/>
   <path d="M100 26 C138 26 156 84 162 120 C168 162 138 186 100 186 C62 186 32 162 38 120 C44 84 62 26 100 26Z" fill="${m}" ${O()}/>
   <path d="M100 40 C130 40 145 90 150 120 C155 156 130 174 100 174 C70 174 45 156 50 120 C55 90 70 40 100 40Z" fill="${l}"/>
   <circle cx="100" cy="142" r="24" fill="#a8693f" ${O(4)}/>
   <ellipse cx="92" cy="133" rx="7" ry="4" fill="#fff" opacity=".5" transform="rotate(-30 92 133)"/>`},
- onigiri:{n:'Onigiri',pal:'weiss',f:[100,110],top:[100,38],neck:[100,142],draw:(m,d,l)=>`
-  <path d="M100 32 C116 32 170 116 170 144 C170 172 150 180 100 180 C50 180 30 172 30 144 C30 116 84 32 100 32Z" fill="${m}" ${O()}/>
-  <g fill="${d}" opacity=".5"><ellipse cx="78" cy="70" rx="4" ry="2.5"/><ellipse cx="128" cy="96" rx="4" ry="2.5"/><ellipse cx="58" cy="128" rx="4" ry="2.5"/><ellipse cx="146" cy="140" rx="4" ry="2.5"/></g>
-  <path d="M70 140 h60 v38 c-20 3 -40 3 -60 0z" fill="#2f3d36" ${O(4)}/>`},
- wolke:{n:'Wolke',pal:'himmel',f:[100,118],top:[100,50],neck:[100,152],draw:(m,d,l)=>`
-  <g fill="${INK}" stroke="${INK}" stroke-width="10"><circle cx="62" cy="112" r="34"/><circle cx="100" cy="92" r="44"/><circle cx="140" cy="112" r="34"/><rect x="40" y="106" width="122" height="48" rx="24"/></g>
-  <g fill="${m}"><circle cx="62" cy="112" r="34"/><circle cx="100" cy="92" r="44"/><circle cx="140" cy="112" r="34"/><rect x="40" y="106" width="122" height="48" rx="24"/></g>
-  <ellipse cx="80" cy="72" rx="12" ry="5" fill="#fff" opacity=".8" transform="rotate(-25 80 72)"/>`},
- erdbeere:{n:'Erdbeere',pal:'erdbeer',f:[100,112],top:[100,54],neck:[100,152],draw:(m,d,l)=>`
-  <path d="M100 182 C58 172 32 130 36 94 C40 66 70 58 100 64 C130 58 160 66 164 94 C168 130 142 172 100 182Z" fill="${m}" ${O()}/>
-  <g fill="#ffe9a3">${[[66,88],[134,88],[58,126],[142,126],[80,154],[120,154],[100,170],[100,82]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="3" ry="4"/>`).join('')}</g>
-  <g fill="#7cc867" ${O(4)}><ellipse cx="84" cy="62" rx="18" ry="8" transform="rotate(20 84 62)"/><ellipse cx="116" cy="62" rx="18" ry="8" transform="rotate(-20 116 62)"/><ellipse cx="100" cy="56" rx="8" ry="14"/></g>`},
- katze:{n:'Katze',pal:'pfirsich',f:[100,108],top:[100,52],neck:[100,164],draw:(m,d,l)=>`
-  <path d="M150 162 C188 162 194 118 174 104" fill="none" stroke="${INK}" stroke-width="17" stroke-linecap="round"/><path d="M150 162 C188 162 194 118 174 104" fill="none" stroke="${m}" stroke-width="9" stroke-linecap="round"/>
-  <path d="M44 84 L50 26 L94 60Z" fill="${m}" ${O()}/><path d="M156 84 L150 26 L106 60Z" fill="${m}" ${O()}/>
-  <path d="M56 72 L58 44 L80 62Z" fill="#ffc2d1"/><path d="M144 72 L142 44 L120 62Z" fill="#ffc2d1"/>
-  <ellipse cx="100" cy="112" rx="66" ry="58" fill="${m}" ${O()}/>
-  <ellipse cx="100" cy="142" rx="34" ry="20" fill="${l}"/>
-  <path d="M44 112 l-24 -5 M44 121 l-24 4 M156 112 l24 -5 M156 121 l24 4" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
-  <ellipse cx="74" cy="74" rx="12" ry="5" fill="#fff" opacity=".55" transform="rotate(-25 74 74)"/>`},
- hund:{n:'Hündchen',pal:'sand',f:[88,74],fs:.8,mo:96,top:[94,32],neck:[98,122],draw:(m,d,l)=>`
-  <path d="M150 160 C170 156 180 138 174 120 C168 132 160 140 148 144Z" fill="${m}" ${O(4)}/>
-  <path d="M60 186 C54 150 70 118 102 116 C138 116 162 140 162 168 C162 182 152 188 138 188 Z" fill="${m}" ${O()}/>
-  <path d="M120 150 C140 146 158 158 156 176 C154 186 140 188 130 186" fill="${m}" ${O(4)}/>
-  <ellipse cx="82" cy="182" rx="12" ry="8" fill="${l}" ${O(3.5)}/><ellipse cx="108" cy="182" rx="12" ry="8" fill="${l}" ${O(3.5)}/>
-  <path d="M68 120 C84 130 112 130 128 120" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M68 120 C84 130 112 130 128 120" fill="none" stroke="#ff8a9a" stroke-width="7" stroke-linecap="round"/>
-  <circle cx="98" cy="134" r="6" fill="#ffd45e" ${O(2.5)}/>
-  <path d="M94 26 C130 26 152 50 150 80 C148 108 124 120 94 120 C62 120 40 106 40 78 C40 48 60 26 94 26Z" fill="${m}" ${O()}/>
-  <path d="M48 46 C30 48 22 74 28 98 C32 112 46 112 52 100 C56 84 58 62 48 46Z" fill="${d}" ${O(4)}/>
-  <path d="M136 44 C156 46 164 72 158 96 C154 110 140 110 134 98 C130 82 128 60 136 44Z" fill="${d}" ${O(4)}/>
-  <ellipse cx="88" cy="96" rx="20" ry="13" fill="${l}"/>
-  <ellipse cx="88" cy="88" rx="5.5" ry="4" fill="${EYE}"/>
-  <ellipse cx="74" cy="42" rx="11" ry="5" fill="#fff" opacity=".6" transform="rotate(-20 74 42)"/>`},
- toast:{n:'Toast',pal:'butter',f:[100,112],top:[100,36],neck:[100,176],draw:(m,d,l)=>`
-  <path d="M40 178 V88 C20 84 20 38 60 34 C76 16 124 16 140 34 C180 38 180 84 160 88 V178 Z" fill="#eebd6e" ${O()}/>
-  <path d="M53 166 V82 C38 78 38 50 66 48 C80 32 120 32 134 48 C162 50 162 78 147 82 V166 Z" fill="${l}"/>
-  <ellipse cx="72" cy="64" rx="10" ry="4.5" fill="#fff" opacity=".85" transform="rotate(-20 72 64)"/>`},
- spiegelei:{n:'Spiegelei',pal:'butter',f:[100,108],top:[100,64],neck:[100,156],draw:(m,d,l)=>`
-  <path d="M30 108 C20 66 60 38 96 48 C130 28 180 54 170 96 C192 130 162 178 116 170 C88 188 38 174 34 146 C16 136 18 120 30 108Z" fill="#fff" ${O()}/>
-  <circle cx="100" cy="112" r="46" fill="${d}" ${O(4)}/>
-  <ellipse cx="82" cy="88" rx="12" ry="6" fill="#fff" opacity=".7" transform="rotate(-30 82 88)"/>`},
- muffin:{n:'Muffin',pal:'rosa',f:[100,130],top:[100,34],neck:[100,184],draw:(m,d,l)=>`
-  <path d="M44 120 L60 184 H140 L156 120Z" fill="#ffd38a" ${O()}/>
-  <path d="M68 128 L75 180 M86 128 L90 180 M100 128 V180 M114 128 L110 180 M132 128 L125 180" stroke="#eaa955" stroke-width="4" stroke-linecap="round"/>
-  <path d="M36 122 C18 118 22 86 48 84 C44 52 82 34 104 46 C130 30 168 50 156 82 C184 88 182 122 162 124 Z" fill="${m}" ${O()}/>
-  ${SPRINK.map(([c,x,y,r])=>`<rect x="${x-5}" y="${y-2}" width="10" height="4" rx="2" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`).join('')}
-  <ellipse cx="70" cy="70" rx="12" ry="5" fill="#fff" opacity=".6" transform="rotate(-25 70 70)"/>`}
-,
- zahn:{n:'Zähnchen',pal:'weiss',f:[100,92],top:[100,40],neck:[100,150],draw:(m,d,l)=>`
-  <path d="M58 54 C56 30 86 26 100 40 C114 26 144 30 142 54 C150 84 142 110 136 130 C131 150 130 178 118 180 C106 182 107 154 100 154 C93 154 94 182 82 180 C70 178 69 150 64 130 C58 110 50 84 58 54Z" fill="${m}" ${O()}/>
-  <path d="M134 62 C142 88 137 110 131 128" fill="none" stroke="#cfe8f7" stroke-width="7" stroke-linecap="round"/>
-  <ellipse cx="76" cy="56" rx="10" ry="5" fill="#dff1fb" transform="rotate(-30 76 56)"/>`},
- einhorn:{n:'Einhorn',pal:'weiss',f:[100,112],top:[100,58],neck:[100,166],draw:(m,d,l)=>`
-  ${['#ff8fb0','#ffd36b','#8fd3a8','#7fc6f0','#b48cff'].map((c,k)=>`<circle cx="${50-k*2}" cy="${70+k*20}" r="17" fill="${c}" ${O(3.5)}/>`).join('')}
-  <path d="M58 70 L52 34 L84 56Z" fill="${m}" ${O(4)}/><path d="M142 70 L148 34 L116 56Z" fill="${m}" ${O(4)}/>
-  <ellipse cx="100" cy="114" rx="60" ry="56" fill="${m}" ${O()}/>
-  <path d="M90 62 L100 12 L110 62Z" fill="#ffd23f" ${O(4)}/><path d="M93 48 L107 43 M95 34 L105 30" stroke="${INK}" stroke-width="2.5"/>
-  <ellipse cx="100" cy="146" rx="30" ry="16" fill="#ffd9e4"/>
-  <ellipse cx="80" cy="76" rx="11" ry="5" fill="#fff" opacity=".8" transform="rotate(-25 80 76)"/>`},
- delphin:{n:'Delfin',pal:'himmel',f:[100,104],mo:132,top:[100,52],neck:[100,162],draw:(m,d,l)=>`
-  <path d="M58 150 C44 162 36 170 30 168 C20 166 16 176 24 182 C32 188 44 180 46 172 C50 178 60 180 64 172 C66 166 60 160 66 156Z" fill="${d}" ${O(4)}/>
-  <path d="M112 60 C116 44 132 38 142 42 C134 48 132 56 134 66Z" fill="${d}" ${O(4)}/>
-  <circle cx="160" cy="40" r="6" fill="#e8f7ff" stroke="#7fc6ec" stroke-width="2.5"/><circle cx="174" cy="24" r="4.5" fill="#e8f7ff" stroke="#7fc6ec" stroke-width="2.5"/>
-  <ellipse cx="100" cy="112" rx="68" ry="56" fill="${m}" ${O()}/>
-  <ellipse cx="100" cy="140" rx="40" ry="22" fill="${l}"/>
-  <ellipse cx="100" cy="130" rx="20" ry="11" fill="${l}" ${O(3)}/>
-  <ellipse cx="38" cy="140" rx="10" ry="17" transform="rotate(30 38 140)" fill="${d}" ${O(3.5)}/><ellipse cx="162" cy="140" rx="10" ry="17" transform="rotate(-30 162 140)" fill="${d}" ${O(3.5)}/>
-  <ellipse cx="72" cy="76" rx="12" ry="5" fill="#fff" opacity=".7" transform="rotate(-25 72 76)"/>`},
- narwal:{n:'Narwal',pal:'minze',f:[100,110],top:[100,58],neck:[100,164],draw:(m,d,l)=>`
-  <path d="M104 62 L150 6 L114 66Z" fill="#fff6d8" ${O(4)}/><path d="M118 52 L128 50 M128 40 L137 37 M138 28 L145 25" stroke="${INK}" stroke-width="2.5"/>
-  <path d="M150 150 C170 150 186 140 190 126 C178 130 166 128 158 122 Z" fill="${d}" ${O(4)}/>
-  <ellipse cx="100" cy="114" rx="66" ry="54" fill="${m}" ${O()}/>
-  <ellipse cx="100" cy="144" rx="40" ry="20" fill="${l}"/>
-  ${[[64,80],[132,86],[146,112],[54,108]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="3.5" fill="${d}" opacity=".6"/>`).join('')}
-  <ellipse cx="78" cy="76" rx="12" ry="5" fill="#fff" opacity=".7" transform="rotate(-25 78 76)"/>`},
- tiger:{n:'Tiger',pal:'orange',f:[100,108],mo:134,top:[100,52],neck:[100,166],draw:(m,d,l)=>`
-  <circle cx="52" cy="62" r="17" fill="${m}" ${O()}/><circle cx="148" cy="62" r="17" fill="${m}" ${O()}/>
-  <circle cx="52" cy="62" r="8" fill="${l}"/><circle cx="148" cy="62" r="8" fill="${l}"/>
-  <ellipse cx="100" cy="112" rx="66" ry="58" fill="${m}" ${O()}/>
-  <path d="M100 56 V72 M86 58 L90 72 M114 58 L110 72 M36 104 H52 M38 120 L54 116 M164 104 H148 M162 120 L146 116" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
-  <ellipse cx="100" cy="138" rx="30" ry="20" fill="${l}"/>
-  <path d="M93 122 h14 l-7 7z" fill="#ff8fa8" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
-  <ellipse cx="76" cy="78" rx="11" ry="5" fill="#fff" opacity=".55" transform="rotate(-25 76 78)"/>`},
- marienkaefer:{n:'Marienkäfer',pal:'erdbeer',f:[100,118],top:[100,46],neck:[100,176],draw:(m,d,l)=>`
-  <path d="M84 46 C80 28 70 20 60 22 M116 46 C120 28 130 20 140 22" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="58" cy="22" r="7" fill="${INK}"/><circle cx="142" cy="22" r="7" fill="${INK}"/>
-  <circle cx="100" cy="116" r="70" fill="${m}" ${O()}/>
-  ${[[58,80,11],[142,80,11],[46,128,9],[154,128,9],[72,166,9],[128,166,9],[100,60,8]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}"/>`).join('')}
-  <ellipse cx="78" cy="74" rx="12" ry="5" fill="#fff" opacity=".5" transform="rotate(-25 78 74)"/>`},
- qualle:{n:'Qualle',pal:'lila',f:[100,96],top:[100,34],neck:[100,128],draw:(m,d,l)=>`
-  ${[52,74,100,126,148].map((x,k)=>`<path d="M${x} 120 q${k%2?10:-10} 18 0 34 q${k%2?-10:10} 16 0 32" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><path d="M${x} 120 q${k%2?10:-10} 18 0 34 q${k%2?-10:10} 16 0 32" fill="none" stroke="${d}" stroke-width="5" stroke-linecap="round"/>`).join('')}
-  <path d="M30 124 C26 66 60 32 100 32 C140 32 174 66 170 124 C150 132 50 132 30 124Z" fill="${m}" ${O()}/>
-  <path d="M36 116 C64 124 136 124 164 116" fill="none" stroke="${l}" stroke-width="5" stroke-linecap="round"/>
-  <ellipse cx="70" cy="56" rx="13" ry="6" fill="#fff" opacity=".7" transform="rotate(-30 70 56)"/>`},
- eule:{n:'Schneeeule',pal:'weiss',f:[100,96],mo:116,top:[100,40],neck:[100,150],draw:(m,d,l)=>`
-  <path d="M58 52 L52 24 L80 42Z M142 52 L148 24 L120 42Z" fill="${m}" ${O(4)}/>
-  <path d="M100 30 C150 30 172 76 170 120 C168 166 136 184 100 184 C64 184 32 166 30 120 C28 76 50 30 100 30Z" fill="${m}" ${O()}/>
-  <path d="M34 112 C24 136 34 160 52 166 C50 144 48 126 46 110Z M166 112 C176 136 166 160 148 166 C150 144 152 126 154 110Z" fill="#eef3f8" ${O(3.5)}/>
-  <circle cx="78" cy="96" r="20" fill="#f2f5fa"/><circle cx="122" cy="96" r="20" fill="#f2f5fa"/>
-  ${[[70,140],[90,152],[112,148],[130,138],[100,166],[80,164],[122,164]].map(([x,y])=>`<path d="M${x-4} ${y} q4 4 8 0" fill="none" stroke="#a9b2c0" stroke-width="2.5" stroke-linecap="round"/>`).join('')}
-  <path d="M94 104 L106 104 L100 114Z" fill="#ffb54d" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
-  <ellipse cx="76" cy="52" rx="11" ry="5" fill="#fff" transform="rotate(-25 76 52)"/>`},
- rochen:{n:'Rochen',pal:'himmel',f:[100,98],mo:116,top:[100,50],neck:[100,148],draw:(m,d,l)=>`
-  <path d="M100 150 C98 168 110 180 126 178 C134 176 136 168 130 164" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M100 150 C98 168 110 180 126 178 C134 176 136 168 130 164" fill="none" stroke="${d}" stroke-width="4" stroke-linecap="round"/>
-  ${heart(131,160,9,'#ff7fa8',INK,2.5)}
-  <ellipse cx="82" cy="52" rx="11" ry="14" transform="rotate(-20 82 52)" fill="${m}" ${O(4)}/><ellipse cx="118" cy="52" rx="11" ry="14" transform="rotate(20 118 52)" fill="${m}" ${O(4)}/>
-  <path d="M100 54 C130 54 150 70 176 90 C194 104 188 124 166 124 C146 124 136 134 128 148 C118 164 82 164 72 148 C64 134 54 124 34 124 C12 124 6 104 24 90 C50 70 70 54 100 54Z" fill="${m}" ${O()}/>
-  <ellipse cx="100" cy="122" rx="34" ry="26" fill="${l}"/>
-  <circle cx="44" cy="102" r="5" fill="${d}" opacity=".45"/><circle cx="156" cy="102" r="5" fill="${d}" opacity=".45"/><circle cx="58" cy="88" r="3.5" fill="${d}" opacity=".45"/><circle cx="142" cy="88" r="3.5" fill="${d}" opacity=".45"/>
-  <ellipse cx="78" cy="72" rx="12" ry="5" fill="#fff" opacity=".7" transform="rotate(-20 78 72)"/>`}
-,
- schwan:{n:'Schwan',pal:'weiss',f:[86,56],side:[82,50],top:[88,26],neck:[96,120],draw:(m,d,l)=>`
-  <ellipse cx="116" cy="186" rx="64" ry="7" fill="#ffd3dc" opacity=".8"/>
-  <path d="M112 128 C120 96 150 84 168 92 C162 98 176 102 172 112 C184 116 186 132 176 138 C188 148 180 166 166 168 C150 176 118 168 112 128Z" fill="#dfe5f5" ${O(4)}/>
-  <path d="M58 74 C54 96 70 112 80 124 C56 136 48 164 66 178 C90 194 150 192 170 176 C180 168 180 152 170 146 C140 150 118 140 112 116 C108 98 118 84 120 64 C122 34 104 22 86 22 C66 22 52 38 54 56 C54 64 56 70 58 74Z" fill="${m}" ${O()}/>
-  <path d="M70 172 C96 184 140 182 162 172" fill="none" stroke="#e3e9f6" stroke-width="10" stroke-linecap="round"/>
-  <path d="M102 98 C100 110 104 120 112 128" fill="none" stroke="#e3e9f6" stroke-width="7" stroke-linecap="round"/>
-  <path d="M104 140 C112 116 140 106 156 116 C150 122 164 128 158 136 C170 142 168 158 152 156 C158 168 140 176 124 168 C110 162 102 152 104 140Z" fill="${m}" ${O(4)}/>
-  <ellipse cx="146" cy="150" rx="14" ry="8" fill="#ffc7d2" opacity=".7" transform="rotate(-20 146 150)"/>
-  <path d="M120 138 C126 130 136 128 142 132 M118 152 C126 146 136 146 140 150" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M58 50 C44 48 34 56 36 64 C38 72 52 72 62 66Z" fill="#f7a49a" ${O(3.5)}/>
-  <ellipse cx="72" cy="32" rx="9" ry="4.5" fill="#e9eef9" transform="rotate(-25 72 32)"/>`},
- hase:{n:'Hase',pal:'grau',f:[100,116],mo:144,top:[100,64],neck:[100,170],draw:(m,d,l)=>`
-  <ellipse cx="74" cy="44" rx="17" ry="42" transform="rotate(-10 74 44)" fill="${m}" ${O()}/><ellipse cx="126" cy="44" rx="17" ry="42" transform="rotate(10 126 44)" fill="${m}" ${O()}/>
-  <ellipse cx="74" cy="48" rx="7" ry="28" transform="rotate(-10 74 48)" fill="#ffc2d1"/><ellipse cx="126" cy="48" rx="7" ry="28" transform="rotate(10 126 48)" fill="#ffc2d1"/>
-  <ellipse cx="100" cy="122" rx="62" ry="54" fill="${m}" ${O()}/>
-  <ellipse cx="100" cy="146" rx="28" ry="18" fill="${l}"/>
-  <path d="M95 133 h10 l-5 5z" fill="#ff8fa8" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
-  <ellipse cx="78" cy="88" rx="11" ry="5" fill="#fff" opacity=".7" transform="rotate(-25 78 88)"/>`},
- schnecke:{n:'Schnecke',pal:'minze',f:[66,126],mo:142,top:[66,80],neck:[66,168],draw:(m,d,l)=>{
-  let sp='';for(let t=0;t<=4.2*Math.PI;t+=.2){const r=4+t*3.3,x=128+r*Math.cos(t),y=100+r*Math.sin(t);sp+=(t?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
-  return `<circle cx="128" cy="100" r="52" fill="#ffc46b" ${O()}/>
-  <path d="${sp}" fill="none" stroke="#e8922e" stroke-width="5" stroke-linecap="round"/>
-  <ellipse cx="110" cy="66" rx="12" ry="5" fill="#fff" opacity=".6" transform="rotate(-30 110 66)"/>
-  <path d="M50 92 C44 76 38 64 32 54 M82 92 C86 76 90 64 96 54" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="31" cy="51" r="7" fill="${m}" ${O(3)}/><circle cx="97" cy="51" r="7" fill="${m}" ${O(3)}/>
-  <path d="M34 186 C14 186 12 162 26 150 L60 150 L176 150 C196 152 198 186 176 186 Z" fill="${m}" ${O()}/>
-  <circle cx="66" cy="128" r="46" fill="${m}" ${O()}/>
-  <path d="M40 162 C70 170 130 170 176 166" fill="none" stroke="${l}" stroke-width="4" stroke-linecap="round" opacity=".8"/>
-  <ellipse cx="50" cy="100" rx="10" ry="5" fill="#fff" opacity=".6" transform="rotate(-25 50 100)"/>`}},
- biene:{n:'Biene',pal:'butter',f:[100,96],mo:114,top:[100,40],neck:[100,148],draw:(m,d,l)=>{
-  const band=(y1,y2)=>{const hw=y=>64*Math.sqrt(Math.max(0,1-((y-110)/64)**2));let L=[],R=[];for(let y=y1;y<=y2;y+=2){L.push([100-hw(y),y]);R.unshift([100+hw(y),y])}return 'M'+L.concat(R).map(p=>p[0].toFixed(1)+' '+p[1]).join(' L')+'Z'};
-  return `<path d="M88 52 C86 34 76 24 66 24 M112 52 C114 34 124 24 134 24" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
-  ${heart(64,24,9,'#ff7fa8',INK,2.5)}${heart(136,24,9,'#ff7fa8',INK,2.5)}
-  <ellipse cx="50" cy="78" rx="30" ry="20" transform="rotate(-28 50 78)" fill="#eaf7ff" ${O(4)}/><ellipse cx="150" cy="78" rx="30" ry="20" transform="rotate(28 150 78)" fill="#eaf7ff" ${O(4)}/>
-  <path d="M92 172 L100 188 L108 172Z" fill="${INK}"/>
-  <ellipse cx="100" cy="110" rx="64" ry="64" fill="${d}"/>
-  <path d="${band(134,148)}" fill="${INK}"/><path d="${band(160,174)}" fill="${INK}"/>
-  <ellipse cx="100" cy="110" rx="64" ry="64" fill="none" ${O()}/>
-  <ellipse cx="74" cy="66" rx="12" ry="5" fill="#fff" opacity=".6" transform="rotate(-25 74 66)"/>`}},
- pinguin:{n:'Pinguin',pal:'nacht',f:[100,98],mo:122,top:[100,36],neck:[100,152],draw:(m,d,l)=>`
-  <ellipse cx="74" cy="182" rx="16" ry="8" fill="#ffa94d" ${O(3.5)}/><ellipse cx="126" cy="182" rx="16" ry="8" fill="#ffa94d" ${O(3.5)}/>
-  <path d="M36 112 C18 128 18 148 28 156 C38 146 44 132 46 118Z M164 112 C182 128 182 148 172 156 C162 146 156 132 154 118Z" fill="${d}" ${O(4)}/>
-  <path d="M100 30 C148 30 170 80 168 124 C166 166 138 184 100 184 C62 184 34 166 32 124 C30 80 52 30 100 30Z" fill="${m}" ${O()}/>
-  <path d="M100 66 C114 52 146 58 146 94 C150 140 132 172 100 174 C68 172 50 140 54 94 C54 58 86 52 100 66Z" fill="${l}"/>
-  <path d="M92 112 L108 112 L100 122Z" fill="#ffa94d" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
-  <ellipse cx="74" cy="50" rx="11" ry="5" fill="#fff" opacity=".35" transform="rotate(-25 74 50)"/>`}
-
+ onigiri:{n:'Onigiri',er:10.4,ed:28,ey:0,pal:'weiss',f:[100,108],top:[100,34],neck:[100,176],draw:(m,d,l)=>`
+  <path d="M100 30 C122 30 174 112 174 144 C174 174 152 182 100 182 C48 182 26 174 26 144 C26 112 78 30 100 30Z" fill="${m}" ${O()}/>
+  <g fill="${d}" opacity=".45"><ellipse cx="78" cy="68" rx="4" ry="2.5"/><ellipse cx="128" cy="92" rx="4" ry="2.5"/><ellipse cx="56" cy="126" rx="4" ry="2.5"/><ellipse cx="148" cy="136" rx="4" ry="2.5"/></g>
+  <path d="M68 138 Q100 134 132 138 V178 Q100 182 68 178 Z" fill="#34463d" ${O(4)}/>
+  <ellipse cx="82" cy="54" rx="10" ry="4.5" fill="#fff" opacity=".75" transform="rotate(-35 82 54)"/>`},
+ wolke:{n:'Wolke',pal:'himmel',er:10.4,ed:28,ey:0,f:[100,114],top:[100,46],neck:[100,156],draw:(m,d,l)=>`
+  <g fill="${INK}" stroke="${INK}" stroke-width="10"><circle cx="58" cy="110" r="36"/><circle cx="100" cy="88" r="46"/><circle cx="142" cy="110" r="36"/><rect x="36" y="102" width="128" height="52" rx="26"/></g>
+  <g fill="${m}"><circle cx="58" cy="110" r="36"/><circle cx="100" cy="88" r="46"/><circle cx="142" cy="110" r="36"/><rect x="36" y="102" width="128" height="52" rx="26"/></g>
+  <ellipse cx="80" cy="66" rx="13" ry="5.5" fill="#fff" opacity=".8" transform="rotate(-25 80 66)"/>`},
+ erdbeere:{n:'Erdbeere',pal:'erdbeer',er:10.4,ed:28,ey:0,f:[100,110],top:[100,48],neck:[100,176],draw:(m,d,l)=>`
+  <path d="M100 184 C54 174 28 128 34 90 C38 62 68 54 100 60 C132 54 162 62 166 90 C172 128 146 174 100 184Z" fill="${m}" ${O()}/>
+  <g fill="#ffe9a3">${[[64,86],[136,86],[56,126],[144,126],[78,154],[122,154],[100,170],[100,80]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="3.2" ry="4.5"/>`).join('')}</g>
+  <g fill="#7cc867" ${O(4)}><ellipse cx="82" cy="58" rx="19" ry="8.5" transform="rotate(20 82 58)"/><ellipse cx="118" cy="58" rx="19" ry="8.5" transform="rotate(-20 118 58)"/><ellipse cx="100" cy="52" rx="8.5" ry="15"/></g>
+  <ellipse cx="64" cy="78" rx="10" ry="4.5" fill="#fff" opacity=".55" transform="rotate(-30 64 78)"/>`},
+ katze:{n:'Katze',pal:'creme',nose:'#e88a8a',er:10.4,ed:28,ey:0,f:[100,96],top:[100,34],neck:[100,138],draw:(m,d,l)=>`
+  <path d="M134 172 C160 174 172 152 168 132 C166 118 152 114 148 126 C146 136 154 146 150 158 C146 166 140 166 134 164Z" fill="${d}" ${O()}/>
+  ${SIT2(m,d,null,d)}
+  <path d="M36 86 C30 56 34 28 44 16 C60 20 80 32 92 44Z" fill="${d}" ${O()}/><path d="M164 86 C170 56 166 28 156 16 C140 20 120 32 108 44Z" fill="${d}" ${O()}/>
+  <path d="M48 58 C48 44 50 36 54 32 C61 34 68 38 72 42Z" fill="#f4a39a"/><path d="M152 58 C152 44 150 36 146 32 C139 34 132 38 128 42Z" fill="#f4a39a"/>
+  <path d="M28 96 C28 54 60 32 100 32 C140 32 172 54 172 96 C172 124 158 138 140 140 C118 144 82 144 60 140 C42 138 28 124 28 96Z" fill="${m}" ${O()}/>
+  <path d="M32 94 h14 M34 104 l13 -2 M168 94 h-14 M166 104 l-13 -2" stroke="${INK}" stroke-width="2.8" stroke-linecap="round" opacity=".6"/>
+  <ellipse cx="70" cy="52" rx="12" ry="5" fill="#fff" opacity=".45" transform="rotate(-25 70 52)"/>`},
+ hund:{n:'Pudel',pal:'vanille',nose:EYE,er:10.4,ed:28,ey:0,f:[100,104],top:[100,30],neck:[100,138],draw:(m,d,l)=>`
+  <path d="${FLUFF(152,154,15,15,7,3.2)}" fill="${m}" ${O()}/>
+  ${SIT2(m,d,null)}
+  <path d="M72 188 v-6 M78 189 v-6 M122 189 v-6 M128 188 v-6" stroke="${d}" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="${FLUFF(42,108,24,34,8,3.6)}" fill="${m}" ${O()}/><path d="${FLUFF(158,108,24,34,8,3.6)}" fill="${m}" ${O()}/>
+  <path d="${FLUFFTOP(100,96,62,64,42,10,4.6)}" fill="${m}" ${O()}/>
+  <ellipse cx="78" cy="52" rx="12" ry="5" fill="#fff" opacity=".55" transform="rotate(-25 78 52)"/>`},
+ toast:{n:'Toast',pal:'butter',er:10.4,ed:28,ey:0,f:[100,114],top:[100,34],neck:[100,178],draw:(m,d,l)=>`
+  <path d="M38 158 V92 C16 86 18 36 60 32 C76 14 124 14 140 32 C182 36 184 86 162 92 V158 C162 178 148 184 130 184 H70 C52 184 38 178 38 158Z" fill="#eebd6e" ${O()}/>
+  <path d="M51 152 V86 C36 80 36 48 66 46 C80 30 120 30 134 46 C164 48 164 80 149 86 V152 C149 166 140 172 126 172 H74 C60 172 51 166 51 152Z" fill="${l}"/>
+  <ellipse cx="72" cy="62" rx="11" ry="4.5" fill="#fff" opacity=".85" transform="rotate(-20 72 62)"/>`},
+ spiegelei:{n:'Spiegelei',er:10.4,ed:26,ey:0,pal:'butter',f:[100,110],top:[100,56],neck:[100,164],draw:(m,d,l)=>`
+  <path d="M26 108 C16 64 58 34 96 44 C132 24 184 52 174 96 C196 132 164 182 116 174 C86 192 34 176 30 148 C12 138 14 120 26 108Z" fill="#fff" ${O()}/>
+  <circle cx="100" cy="112" r="50" fill="${d}" ${O(4)}/>
+  <ellipse cx="80" cy="84" rx="12" ry="5.5" fill="#fff" opacity=".75" transform="rotate(-30 80 84)"/>`},
+ muffin:{n:'Muffin',er:10.4,ed:28,ey:0,pal:'weiss',f:[100,152],top:[100,16],neck:[100,190],draw:(m,d,l)=>`
+  <path d="M40 120 L56 186 Q58 192 68 192 H132 Q142 192 144 186 L160 120Z" fill="#f7c88f" ${O()}/>
+  <path d="M62 128 L72 186 M82 128 L88 188 M118 128 L112 188 M138 128 L128 186" stroke="#e8ab68" stroke-width="3.5" stroke-linecap="round" opacity=".65"/>
+  <path d="M30 124 C12 120 14 96 32 92 C26 70 46 56 64 60 C68 42 86 32 102 36 C98 26 104 14 114 12 C122 10 120 26 132 38 C148 42 156 54 152 66 C170 70 178 88 170 98 C188 104 186 126 168 128 C150 132 140 122 128 128 C114 134 104 124 92 130 C78 136 70 124 58 128 C48 132 40 128 30 124Z" fill="${m}" ${O()}/>
+  <path d="M36 104 C70 112 120 112 168 102 M56 76 C86 84 120 82 150 72" fill="none" stroke="${d}" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+  ${[['#8fd3c4',100,58,-30],['#f6a0a8',72,78,35],['#f6cf6a',126,74,30],['#8fd3c4',54,104,-40],['#f6a0a8',96,94,-20],['#f6a0a8',138,98,35],['#f6cf6a',116,114,-50],['#b9d89a',76,116,20],['#8fd3c4',160,112,-60]].map(([c,x,y,r])=>`<rect x="${x-7}" y="${y-3}" width="14" height="6" rx="3" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`).join('')}
+  <ellipse cx="66" cy="70" rx="12" ry="5" fill="#fff" opacity=".75" transform="rotate(-25 66 70)"/>`},
+ zahn:{n:'Zähnchen',ckx:4,er:10.4,ed:26,ey:0,pal:'weiss',f:[100,90],top:[100,34],neck:[100,156],draw:(m,d,l)=>`
+  <path d="M54 54 C52 26 84 22 100 38 C116 22 148 26 146 54 C154 86 146 112 138 132 C132 152 130 180 118 182 C106 184 107 154 100 154 C93 154 94 184 82 182 C70 180 68 152 62 132 C54 112 46 86 54 54Z" fill="${m}" ${O()}/>
+  <path d="M136 62 C144 88 139 110 133 128" fill="none" stroke="#cfe8f7" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="74" cy="52" rx="11" ry="5" fill="#dff1fb" transform="rotate(-30 74 52)"/>`},
+ einhorn:{n:'Einhorn',er:10.4,ed:28,ey:0,pal:'weiss',f:[100,98],top:[100,30],neck:[100,142],draw:(m,d,l)=>`
+  <path d="M134 168 C156 170 172 160 176 146 C180 160 176 182 156 188 C146 190 138 184 134 178Z" fill="#f59ac0" ${O()}/><path d="M140 174 C154 174 166 168 172 156" fill="none" stroke="#c9f1f7" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="100" cy="94" rx="70" ry="64" fill="#f59ac0" ${O()}/>
+  <path d="M38 118 C30 92 36 60 60 42" fill="none" stroke="#c9f1f7" stroke-width="7" stroke-linecap="round"/><path d="M162 118 C170 92 164 60 140 42" fill="none" stroke="#f9c6d8" stroke-width="7" stroke-linecap="round"/>
+  <path d="M48 76 C42 58 44 42 50 34 C62 36 74 44 84 54Z" fill="${m}" ${O()}/><path d="M152 76 C158 58 156 42 150 34 C138 36 126 44 116 54Z" fill="${m}" ${O()}/>
+  <path d="M55 62 C53 52 54 46 57 42 C63 44 69 48 73 52Z" fill="#f4a8b8"/><path d="M145 62 C147 52 146 46 143 42 C137 44 131 48 127 52Z" fill="#f4a8b8"/>
+  ${SIT2(m,d,null)}
+  <ellipse cx="100" cy="96" rx="60" ry="52" fill="${m}" ${O()}/>
+  <path d="M100 44 C130 42 158 60 158 100 C150 96 142 84 138 72 C132 84 122 80 116 68 C110 62 102 54 100 44Z" fill="#f59ac0"/>
+  <path d="M118 46 C138 52 152 68 156 92 L151 90 C147 72 136 58 113 49Z" fill="#c9f1f7"/><path d="M108 47 C124 52 136 62 141 76 L137 74 C131 62 120 54 104 50Z" fill="#f9c6d8"/>
+  <path d="M100 44 C130 42 158 60 158 100 C150 96 142 84 138 72 C132 84 122 80 116 68 C110 62 102 54 100 44Z" fill="none" ${O(4)}/>
+  <path d="M60 64 C64 54 76 46 88 46 C84 54 76 60 64 66Z" fill="#f9c6d8"/>
+  <path d="M90 48 C92 30 96 16 100 8 C104 16 108 30 110 48Z" fill="#ffd66b" ${O(4)}/>
+  <path d="M92 38 Q100 34 108 38 M94 26 Q100 22 106 26 M97 16 Q100 14 103 16" fill="none" stroke="${INK}" stroke-width="2.8" stroke-linecap="round"/>
+  <ellipse cx="74" cy="64" rx="10" ry="4.5" fill="#fff" opacity=".8" transform="rotate(-25 74 64)"/>`},
+ tiger:{n:'Tiger',er:10.4,ed:28,ey:0,pal:'orange',nose:EYE,f:[100,92],top:[100,32],neck:[100,136],draw:(m,d,l)=>`
+  ${SIT2(m,d,l)}
+  <path d="M64 130 l8 10 M136 130 l-8 10 M62 150 l10 4 M138 150 l-10 4" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="50" cy="42" r="20" fill="${m}" ${O()}/><circle cx="150" cy="42" r="20" fill="${m}" ${O()}/>
+  <circle cx="52" cy="44" r="10" fill="${l}"/><circle cx="148" cy="44" r="10" fill="${l}"/>
+  <path d="M100 30 C140 30 166 54 166 88 C166 122 138 138 100 138 C62 138 34 122 34 88 C34 54 60 30 100 30Z" fill="${m}" ${O()}/>
+  <path d="M100 32 v12 M88 34 l3 10 M112 34 l-3 10 M36 86 h14 M38 100 l12 -3 M164 86 h-14 M162 100 l-12 -3" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="74" cy="52" rx="12" ry="5" fill="#fff" opacity=".35" transform="rotate(-25 74 52)"/>`},
+ qualle:{n:'Qualle',pal:'lila',er:10.4,ed:28,ey:0,f:[100,94],top:[100,30],neck:[100,132],draw:(m,d,l)=>`
+  ${[50,74,100,126,150].map((x,k)=>`<path d="M${x} 118 q${k%2?10:-10} 18 0 36 q${k%2?-10:10} 16 0 32" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><path d="M${x} 118 q${k%2?10:-10} 18 0 36 q${k%2?-10:10} 16 0 32" fill="none" stroke="${d}" stroke-width="5" stroke-linecap="round"/>`).join('')}
+  <path d="M28 122 C24 62 58 28 100 28 C142 28 176 62 172 122 C150 132 50 132 28 122Z" fill="${m}" ${O()}/>
+  <path d="M34 114 C64 124 136 124 166 114" fill="none" stroke="${l}" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="70" cy="52" rx="13" ry="6" fill="#fff" opacity=".7" transform="rotate(-30 70 52)"/>`},
+ eule:{n:'Eule',pal:'braun',beak:'#ffa94d',ed:28,ey:0,f:[100,92],top:[100,30],neck:[100,134],draw:(m,d,l)=>`
+  <path d="M68 134 C54 144 48 162 52 176 C62 172 70 160 74 146Z M132 134 C146 144 152 162 148 176 C138 172 130 160 126 146Z" fill="${d}" ${O()}/>
+  ${SIT2(m,d,l,'#f0a050')}
+  <path d="M88 152 q5 5 10 0 M102 152 q5 5 10 0 M95 163 q5 5 10 0" fill="none" stroke="${d}" stroke-width="3" stroke-linecap="round"/>
+  <path d="M42 70 C36 50 38 30 46 20 C58 26 70 34 80 40Z" fill="${m}" ${O()}/><path d="M158 70 C164 50 162 30 154 20 C142 26 130 34 120 40Z" fill="${m}" ${O()}/>
+  <path d="M100 28 C140 28 166 52 166 86 C166 120 138 138 100 138 C62 138 34 120 34 86 C34 52 60 28 100 28Z" fill="${m}" ${O()}/>
+  <path d="M100 66 C86 52 48 56 48 90 C48 116 72 130 100 120 C128 130 152 116 152 90 C152 56 114 52 100 66Z" fill="${l}"/>
+  <ellipse cx="70" cy="44" rx="12" ry="5" fill="#fff" opacity=".35" transform="rotate(-25 70 44)"/>`},
+ hase:{n:'Hase',pal:'weiss',nose:'#f28ca0',er:10.4,ed:28,ey:0,f:[100,100],top:[100,44],neck:[100,140],draw:(m,d,l)=>`
+  ${SIT2(m,d,null)}
+  <ellipse cx="76" cy="34" rx="15" ry="34" fill="${m}" ${O()} transform="rotate(-8 76 34)"/><ellipse cx="124" cy="34" rx="15" ry="34" fill="${m}" ${O()} transform="rotate(8 124 34)"/>
+  <ellipse cx="76" cy="36" rx="7" ry="23" fill="#ffc2cf" transform="rotate(-8 76 36)"/><ellipse cx="124" cy="36" rx="7" ry="23" fill="#ffc2cf" transform="rotate(8 124 36)"/>
+  <path d="M100 42 C138 42 162 62 162 94 C162 126 136 140 100 140 C64 140 38 126 38 94 C38 62 62 42 100 42Z" fill="${m}" ${O()}/>
+  <ellipse cx="74" cy="60" rx="12" ry="5" fill="#fff" opacity=".6" transform="rotate(-25 74 60)"/>`},
+ baer:{n:'Bär',pal:'braun',nose:EYE,er:10.4,ed:28,ey:0,f:[100,92],top:[100,30],neck:[100,134],draw:(m,d,l)=>`
+  ${SIT2(m,d,l)}
+  <circle cx="50" cy="40" r="22" fill="${m}" ${O()}/><circle cx="150" cy="40" r="22" fill="${m}" ${O()}/>
+  <circle cx="52" cy="42" r="11" fill="${l}"/><circle cx="148" cy="42" r="11" fill="${l}"/>
+  <path d="M100 28 C140 28 166 52 166 86 C166 120 138 138 100 138 C62 138 34 120 34 86 C34 52 60 28 100 28Z" fill="${m}" ${O()}/>
+  <ellipse cx="100" cy="100" rx="18" ry="14" fill="${l}"/>
+  <ellipse cx="72" cy="46" rx="12" ry="5" fill="#fff" opacity=".3" transform="rotate(-25 72 46)"/>`},
+ fuchs:{n:'Fuchs',er:10.4,ed:28,ey:0,pal:'orange',nose:EYE,f:[100,94],top:[100,36],neck:[100,138],draw:(m,d,l)=>`
+  <path d="M136 168 C170 172 194 150 188 112 C184 92 168 96 166 112 C162 140 150 150 132 150Z" fill="${m}" ${O()}/>
+  <path d="M188 112 C184 92 168 96 166 112 C170 116 182 118 188 112Z" fill="${l}"/>
+  ${SIT2(m,d,l,d)}
+  <path d="M42 84 C38 56 46 28 56 20 C70 28 86 42 94 54Z" fill="${m}" ${O()}/><path d="M158 84 C162 56 154 28 144 20 C130 28 114 42 106 54Z" fill="${m}" ${O()}/>
+  <path d="M52 60 C52 46 56 36 60 32 C68 38 76 46 80 52Z" fill="${d}"/><path d="M148 60 C148 46 144 36 140 32 C132 38 124 46 120 52Z" fill="${d}"/>
+  <path d="M32 94 C32 58 62 38 100 38 C138 38 168 58 168 94 C168 122 140 138 100 138 C60 138 32 122 32 94Z" fill="${m}" ${O()}/>
+  <ellipse cx="74" cy="52" rx="12" ry="5" fill="#fff" opacity=".35" transform="rotate(-25 74 52)"/>`},
+ koala:{n:'Koala',er:10.4,ed:28,ey:0,pal:'grau',nose:EYE,f:[100,92],top:[100,32],neck:[100,136],draw:(m,d,l)=>`
+  ${SIT2(m,d,l)}
+  <circle cx="40" cy="58" r="28" fill="${m}" ${O()}/><circle cx="160" cy="58" r="28" fill="${m}" ${O()}/>
+  <circle cx="42" cy="60" r="15" fill="${l}"/><circle cx="158" cy="60" r="15" fill="${l}"/>
+  <path d="M100 30 C140 30 166 54 166 88 C166 122 138 138 100 138 C62 138 34 122 34 88 C34 54 60 30 100 30Z" fill="${m}" ${O()}/>
+  <ellipse cx="76" cy="48" rx="12" ry="5" fill="#fff" opacity=".4" transform="rotate(-25 76 48)"/>`},
+ faultier:{n:'Faultier',er:10.4,ed:28,ey:0,pal:'braun',nose:EYE,f:[100,92],top:[100,32],neck:[100,136],draw:(m,d,l)=>`
+  ${SIT2(m,d,null)}
+  <path d="M100 30 C140 30 166 54 166 88 C166 122 138 138 100 138 C62 138 34 122 34 88 C34 54 60 30 100 30Z" fill="${m}" ${O()}/>
+  <path d="M44 92 C44 64 70 56 100 68 C130 56 156 64 156 92 C156 120 132 132 100 132 C68 132 44 120 44 92Z" fill="${l}"/>
+  <ellipse cx="70" cy="94" rx="18" ry="14" fill="${d}" transform="rotate(-8 70 94)"/><ellipse cx="130" cy="94" rx="18" ry="14" fill="${d}" transform="rotate(8 130 94)"/>
+  <ellipse cx="74" cy="46" rx="12" ry="5" fill="#fff" opacity=".35" transform="rotate(-25 74 46)"/>`},
+ kaktus:{n:'Kaktus',er:10.4,ed:30,ey:0,pal:'salbei',f:[100,96],top:[100,30],neck:[100,176],draw:(m,d,l)=>`
+  <path d="M52 128 C34 128 26 116 28 102 C30 92 42 92 44 100 C46 108 48 112 54 112Z" fill="${m}" ${O()}/>
+  <path d="M148 118 C166 118 174 104 170 90 C168 80 156 82 156 90 C156 98 152 102 146 102Z" fill="${d}" ${O()}/>
+  <path d="M48 76 C48 42 72 28 100 28 C128 28 152 42 152 76 L154 166 C154 180 142 186 130 182 C120 188 108 188 100 184 C92 188 80 188 70 182 C58 186 46 180 46 166Z" fill="${m}" ${O()}/>
+  <path d="M74 40 C68 80 70 140 76 176 M126 40 C132 80 130 140 124 176 M100 32 V58" fill="none" stroke="${d}" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+  <path d="M100 28 v-9 M70 36 l-6 -6 M130 36 l6 -6 M46 70 h-8 M154 70 h8 M46 150 h-8 M154 150 h8 M154 110 h8" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="74" cy="48" rx="12" ry="5" fill="#fff" opacity=".4" transform="rotate(-25 74 48)"/>
+  ${[0,1,2,3,4].map(i=>{const a=-Math.PI/2+i*Math.PI*2/5,x=124+11*Math.cos(a),y=30+11*Math.sin(a);return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="8.5" ry="10" fill="#ff8fb3" ${O(3.5)} transform="rotate(${(i*72).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}).join('')}
+  <circle cx="124" cy="30" r="7" fill="#ffd23f" ${O(3)}/><circle cx="121.5" cy="27.5" r="2" fill="#fff" opacity=".8"/>`},
+ biene:{n:'Biene',pal:'butter',er:10.4,ed:28,ey:0,f:[100,94],top:[100,30],neck:[100,134],draw:(m,d,l)=>`
+  <ellipse cx="54" cy="140" rx="20" ry="14" fill="#e6f6ff" ${O()} transform="rotate(-25 54 140)"/><ellipse cx="146" cy="140" rx="20" ry="14" fill="#e6f6ff" ${O()} transform="rotate(25 146 140)"/>
+  ${SIT2(d,d,null,d)}
+  <path d="M62.5 140 H137.5 L139 147 H61Z M59.3 156 H140.7 L141.2 163 H58.8Z" fill="#5b3a2c"/>
+  <path d="M70 126 C58 144 56 168 62 172 M138 172 C144 168 142 144 130 126" fill="none" ${O()}/>
+  <path d="M84 34 C80 20 74 12 66 10 M116 34 C120 20 126 12 134 10" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+  ${heart(64,8,9,'#ff6f9c',INK,2.4)}${heart(136,8,9,'#ff6f9c',INK,2.4)}
+  <path d="M100 28 C140 28 166 52 166 86 C166 120 138 138 100 138 C62 138 34 120 34 86 C34 52 60 28 100 28Z" fill="${d}" ${O()}/>
+  <ellipse cx="70" cy="46" rx="12" ry="5" fill="#fff" opacity=".6" transform="rotate(-25 70 46)"/>`},
+ fledermaus:{n:'Fledermaus',fangs:1,mdy:1,pal:'nachtlila',nose:EYE,er:10.4,ed:28,ey:0,f:[100,92],top:[100,30],neck:[100,134],draw:(m,d,l)=>`
+  <path d="M72 136 C56 126 34 132 18 160 C27 157 33 161 35 168 C42 161 50 163 54 170 C59 163 66 163 72 168Z" fill="${d}" ${O()}/>
+  <path d="M128 136 C144 126 166 132 182 160 C173 157 167 161 165 168 C158 161 150 163 146 170 C141 163 134 163 128 168Z" fill="${d}" ${O()}/>
+  <path d="M66 142 L30 158 M68 152 L48 164 M134 142 L170 158 M132 152 L152 164" stroke="${l}" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+  ${SIT2(m,d,null)}
+  <path d="M72 188 v-5 M78 189 v-5 M122 189 v-5 M128 188 v-5" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M46 84 C32 60 26 32 34 16 C56 20 74 32 86 48Z" fill="${m}" ${O()}/><path d="M154 84 C168 60 174 32 166 16 C144 20 126 32 114 48Z" fill="${m}" ${O()}/>
+  <path d="M50 70 C42 54 40 36 44 26 C58 30 68 38 76 48Z" fill="#f6cfd0"/><path d="M150 70 C158 54 160 36 156 26 C142 30 132 38 124 48Z" fill="#f6cfd0"/>
+  <path d="M100 28 C140 28 166 52 166 86 C166 120 138 138 100 138 C62 138 34 120 34 86 C34 52 60 28 100 28Z" fill="${m}" ${O()}/>
+  <ellipse cx="70" cy="48" rx="12" ry="5" fill="#fff" opacity=".3" transform="rotate(-25 70 48)"/>`},
+ pinguin:{n:'Pinguin',pal:'nacht',beak:'#ffa94d',ed:28,ey:0,f:[100,94],top:[100,30],neck:[100,134],draw:(m,d,l)=>`
+  <path d="M66 136 C50 146 42 162 46 174 C56 170 66 160 72 148Z M134 136 C150 146 158 162 154 174 C144 170 134 160 128 148Z" fill="${d}" ${O()}/>
+  ${SIT2(m,d,l,'#ffa94d',1)}
+  <path d="M100 28 C140 28 166 52 166 86 C166 120 138 138 100 138 C62 138 34 120 34 86 C34 52 60 28 100 28Z" fill="${m}" ${O()}/>
+  <path d="M100 62 C88 46 50 50 50 88 C50 118 72 132 100 132 C128 132 150 118 150 88 C150 50 112 46 100 62Z" fill="${l}"/>
+  <ellipse cx="70" cy="44" rx="12" ry="5" fill="#fff" opacity=".35" transform="rotate(-25 70 44)"/>`},
+ held:{n:'Superheld',cky:7,er:8.84,ed:28,ey:6,mdy:15,nose:'#e9a88f',pal:'himmel',f:[100,98],mo:120,top:[100,34],neck:[100,148],draw:(m,d,l)=>`
+  <path d="M74 138 Q46 164 36 194 Q100 182 164 194 Q154 164 126 138Z" fill="#ffc93c" ${O(4)}/>
+  <rect x="77" y="168" width="20" height="24" rx="8" fill="${d}" ${O(4)}/><rect x="103" y="168" width="20" height="24" rx="8" fill="${d}" ${O(4)}/>
+  <rect x="68" y="132" width="64" height="46" rx="20" fill="${m}" ${O()}/>
+  <path d="M70 164 H130" stroke="#ffc93c" stroke-width="7"/>
+  <circle cx="64" cy="160" r="10" fill="#ffe0c7" ${O(4)}/><circle cx="136" cy="160" r="10" fill="#ffe0c7" ${O(4)}/>
+  <path d="M105 137 L91 152 L100 152 L94 162 L111 146 L102 146 L108 137Z" fill="#ffe36b" ${O(3)}/>
+  <circle cx="45" cy="100" r="10" fill="#ffe0c7" ${O(4)}/><circle cx="155" cy="100" r="10" fill="#ffe0c7" ${O(4)}/>
+  <circle cx="100" cy="90" r="56" fill="#ffe0c7" ${O()}/>
+  <path d="M46 90 C40 52 64 30 100 30 C136 30 160 52 154 90 C150 76 142 68 134 64 L128 78 L116 60 L106 76 L94 58 L84 74 L74 60 C62 66 52 76 46 90Z" fill="#5b3a2e" ${O()}/>
+  <path d="M96 32 C98 16 116 10 124 20 C112 20 108 26 108 32Z" fill="#5b3a2e" ${O(4)}/>
+  <ellipse cx="76" cy="44" rx="12" ry="4.5" fill="#fff" opacity=".35" transform="rotate(-25 76 44)"/>
+  <path d="M48 98 C54 84 82 84 100 92 C118 84 146 84 152 98 C150 112 142 120 128 120 C116 120 106 112 100 110 C94 112 84 120 72 120 C58 120 50 112 48 98Z" fill="${d}" ${O(4)}/>
+  <ellipse cx="72" cy="104" rx="15" ry="13.5" fill="#fff"/><ellipse cx="128" cy="104" rx="15" ry="13.5" fill="#fff"/>`},
+ heldin:{n:'Superheldin',er:8.84,ed:28,ey:8,pal:'lila',f:[100,102],mo:124,top:[100,40],neck:[100,150],draw:(m,d,l)=>`
+  <path d="M46 96 C40 38 160 38 154 96 L162 170 C152 184 134 184 128 172 L72 172 C66 184 48 184 38 170Z" fill="${d}" ${O()}/>
+  <path d="M74 140 Q56 168 52 192 L148 192 Q144 168 126 140Z" fill="#ff8fb3" ${O(4)}/>
+  <rect x="80" y="170" width="17" height="22" rx="7" fill="#ff8fb3" ${O(4)}/><rect x="103" y="170" width="17" height="22" rx="7" fill="#ff8fb3" ${O(4)}/>
+  <rect x="72" y="134" width="56" height="44" rx="18" fill="${m}" ${O()}/>
+  <path d="M74 166 H126" stroke="#ffc93c" stroke-width="6"/>
+  <circle cx="69" cy="160" r="9" fill="#ffe0c7" ${O(4)}/><circle cx="131" cy="160" r="9" fill="#ffe0c7" ${O(4)}/>
+  <path d="${starPath(100,150,12,5.5)}" fill="#ffd23f" ${O(3)}/>
+  <circle cx="100" cy="96" r="52" fill="#ffe0c7" ${O()}/>
+  <path d="M48 100 C42 54 70 40 100 40 C130 40 158 54 152 100 C146 84 140 76 132 72 C118 84 94 86 74 76 C62 82 54 90 48 100Z" fill="${d}" ${O()}/>
+  <path d="${starPath(126,58,9,4)}" fill="#ffd23f" ${O(2.5)}/>
+  <ellipse cx="80" cy="56" rx="14" ry="5" fill="#fff" opacity=".45" transform="rotate(-20 80 56)"/>`},
+ ninja:{n:'Ninja',er:9.6,ed:28,ey:0,pal:'nacht',f:[100,98],top:[100,32],neck:[100,138],draw:(m,d,l)=>`
+  <path d="M152 70 Q178 56 190 66 Q174 72 166 80Z M154 76 Q180 80 186 94 Q170 88 160 88Z" fill="#e8436b" ${O(3.5)}/>
+  ${SIT2(m,d,null,d)}
+  <path d="M64 154 H136" stroke="#e8436b" stroke-width="6"/><circle cx="100" cy="154" r="5" fill="#e8436b" ${O(2.5)}/>
+  <path d="M100 30 C140 30 164 52 164 88 C164 120 138 136 100 136 C62 136 36 120 36 88 C36 52 60 30 100 30Z" fill="${m}" ${O()}/>
+  <ellipse cx="100" cy="102" rx="50" ry="30" fill="#ffe0c7" ${O(4)}/>
+  <path d="M40 72 Q100 52 160 72 L159 86 Q100 66 41 86Z" fill="#e8436b" ${O(3.5)}/>
+  <ellipse cx="74" cy="48" rx="12" ry="5" fill="#fff" opacity=".35" transform="rotate(-25 74 48)"/>`},
+ roboter:{n:'Roboter',er:10.4,ed:30,ey:0,pal:'himmel',f:[100,94],top:[100,36],neck:[100,138],draw:(m,d,l)=>`
+  <path d="M100 38 V18" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/><circle cx="100" cy="14" r="8" fill="#ff6f9c" ${O(3.5)}/>
+  <rect x="28" y="76" width="16" height="32" rx="8" fill="${d}" ${O(4)}/><rect x="156" y="76" width="16" height="32" rx="8" fill="${d}" ${O(4)}/>
+  ${SIT2(m,d,l,d)}
+  <rect x="84" y="142" width="32" height="18" rx="9" fill="${l}" ${O(3)}/>
+  <circle cx="93" cy="151" r="3.5" fill="#ffd23f"/><circle cx="107" cy="151" r="3.5" fill="#4fc79c"/>
+  <rect x="38" y="36" width="124" height="100" rx="48" fill="${m}" ${O()}/>
+  <rect x="48" y="54" width="104" height="72" rx="34" fill="${l}" ${O(3.5)}/>
+  <circle cx="52" cy="50" r="3" fill="${d}"/><circle cx="148" cy="50" r="3" fill="${d}"/>
+  <ellipse cx="72" cy="48" rx="12" ry="4" fill="#fff" opacity=".5"/>`},
+ dino:{n:'Dino',pal:'avocado',er:10.4,ed:28,ey:0,f:[100,92],top:[100,30],neck:[100,134],draw:(m,d,l)=>`
+  <path d="M132 160 C160 166 182 152 192 128 C176 140 158 144 136 140Z" fill="${m}" ${O()}/>
+  <path d="M70 32 L80 8 L94 28Z M90 28 L100 2 L110 28Z M106 28 L120 8 L130 32Z" fill="${d}" ${O(4)}/>
+  ${SIT2(m,d,l)}
+  <path d="M100 26 C140 26 166 52 166 86 C166 120 138 138 100 138 C62 138 34 120 34 86 C34 52 60 26 100 26Z" fill="${m}" ${O()}/>
+  <circle cx="148" cy="66" r="6" fill="${d}" opacity=".45"/><circle cx="50" cy="70" r="5" fill="${d}" opacity=".45"/><circle cx="156" cy="88" r="4" fill="${d}" opacity=".45"/>
+  <ellipse cx="72" cy="46" rx="12" ry="5" fill="#fff" opacity=".45" transform="rotate(-25 72 46)"/>`}
 };
 const SHAPE_KEYS=Object.keys(SHAPES);
 
@@ -862,39 +905,43 @@ const KOPF=[['none','Nichts',0],['schleife','Schleife',0],['blumen','Blumenkranz
 const BRILLE=[['none','Keine',0],['rund','Runde Brille',0],['herz','Herzbrille',10],['stern','Sternbrille',15]];
 const GEWAND=[['none','Nichts',0],['fliege','Fliege',0],['schal','Schal',5],['kette','Perlenkette',12],['umhang','Umhang',20]];
 
-function eye(x,y){return `<ellipse cx="${x}" cy="${y+2}" rx="6.8" ry="8" fill="${EYE}"/><circle cx="${x-2.4}" cy="${y-1.2}" r="2.6" fill="#fff"/><circle cx="${x+2.2}" cy="${y+5}" r="1.1" fill="#fff"/>`}
 function heart(x,y,s,fill,stroke,sw){const k=s/10;return `<path d="M${x} ${y+9*k} C${x-14*k} ${y} ${x-10*k} ${y-12*k} ${x} ${y-5*k} C${x+10*k} ${y-12*k} ${x+14*k} ${y} ${x} ${y+9*k}Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`}
 function starPath(cx,cy,R,r){let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r:R;d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return d+'Z'}
+const FK=1.75;
+function eye(x,y,R){return `<circle cx="${x}" cy="${y}" r="${R.toFixed(2)}" fill="#3B2820"/><circle cx="${(x-.36*R).toFixed(2)}" cy="${(y-.36*R).toFixed(2)}" r="${(.33*R).toFixed(2)}" fill="#FFFFFF"/>`}
+function eyeLine(S){const [fx,fy0]=S.f;return {fx,ed:S.ed||28,y:fy0+(S.ey??10),R:S.er||10.4}}
 function face(f,S){
-  const [fx,fy]=S.f, my=S.mo||fy+14, L=fx-22, R=fx+22;
+  const {fx,ed,y,R}=eyeLine(S), k=R/4, L=fx-ed, Rx=fx+ed;
+  const lw=(R>8?2.8:Math.max(2.2,.62*k*2)).toFixed(2), ln=`fill="none" stroke="#3B2820" stroke-width="${lw}" stroke-linecap="round" stroke-linejoin="round"`;
   let s='';
-  if(S.side){
-    const [ex,ey]=S.side;
-    if(f.cheeks!=='keine')s+=`<ellipse cx="${ex+15}" cy="${ey+14}" rx="9" ry="5.5" fill="${f.cheeks==='rot'?'#ff7a8f':'#ffadc0'}" opacity=".85"/>`;
-    if(f.eyes==='froh'||f.eyes==='zwinker')s+=`<path d="M${ex-7} ${ey+2} q7 -8 14 0" ${LN(4.5)}/>`;
-    else if(f.eyes==='schlaf')s+=`<path d="M${ex-7} ${ey} q7 7 14 0" ${LN(4.5)}/>`;
-    else if(f.eyes==='herz')s+=heart(ex,ey,11,'#ff4f7b',EYE,2.5);
-    else s+=eye(ex,ey);
-    return s;
-  }
-  const ch=f.cheeks==='rot'?['#ff7a8f',.6]:f.cheeks==='keine'?null:['#ffadc0',.85];
-  if(ch) s+=`<ellipse cx="${fx-34}" cy="${fy+15}" rx="12" ry="7.5" fill="${ch[0]}" opacity="${ch[1]}"/><ellipse cx="${fx+34}" cy="${fy+15}" rx="12" ry="7.5" fill="${ch[0]}" opacity="${ch[1]}"/>`;
-  const closed=(x,y)=>`<path d="M${x-9} ${y+2} q9 -10 18 0" ${LN(4.5)}/>`;
-  const sleepy=(x,y)=>`<path d="M${x-9} ${y-1} q9 9 18 0" ${LN(4.5)}/>`;
+  const ch=f.cheeks==='rot'?['#ff7a8f',.6]:f.cheeks==='keine'?null:['#FF9EB5',.7];
+  if(ch){const big=R>8,cx=big?ed+(S.ckx??.95*R):ed+.7*R,cy=big?y+1.3*R+(S.cky||0):y+R+2.6*k,rx=big?.74*R:3.5*k,ry=big?.44*R:2*k,op=big?Math.min(1,ch[1]+.15):ch[1];s+=`<ellipse cx="${(fx-cx).toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(2)}" ry="${ry.toFixed(2)}" fill="${ch[0]}" opacity="${op}"/><ellipse cx="${(fx+cx).toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(2)}" ry="${ry.toFixed(2)}" fill="${ch[0]}" opacity="${op}"/>`}
+  const closed=(x)=>`<path d="M${x-1.2*R} ${y+.3*R} q${1.2*R} ${-1.3*R} ${2.4*R} 0" ${ln}/>`;
+  const sleepy=(x)=>`<path d="M${x-1.2*R} ${y-.2*R} q${1.2*R} ${1.2*R} ${2.4*R} 0" ${ln}/>`;
   switch(f.eyes){
-    case 'zwinker': s+=eye(L,fy)+closed(R,fy); break;
-    case 'froh': s+=closed(L,fy)+closed(R,fy); break;
-    case 'schlaf': s+=sleepy(L,fy)+sleepy(R,fy); break;
-    case 'herz': s+=heart(L,fy,13,'#ff4f7b',EYE,2.5)+heart(R,fy,13,'#ff4f7b',EYE,2.5)+`<circle cx="${L-4}" cy="${fy-4}" r="2" fill="#fff"/><circle cx="${R-4}" cy="${fy-4}" r="2" fill="#fff"/>`; break;
-    default: s+=eye(L,fy)+eye(R,fy);
+    case 'zwinker': s+=eye(L,y,R)+closed(Rx); break;
+    case 'froh': s+=closed(L)+closed(Rx); break;
+    case 'schlaf': s+=sleepy(L)+sleepy(Rx); break;
+    case 'herz': s+=heart(L,y-.2*R,1.5*R,'#ff4f7b','#3B2820',Math.max(1.6,.3*k*2))+heart(Rx,y-.2*R,1.5*R,'#ff4f7b','#3B2820',Math.max(1.6,.3*k*2)); break;
+    default: s+=eye(L,y,R)+eye(Rx,y,R);
   }
-  switch(f.mouth){
-    case 'w': s+=`<path d="M${fx-8} ${my} q4 6 8 0 q4 6 8 0" ${LN()}/>`; break;
-    case 'offen': s+=`<path d="M${fx-8} ${my-1} Q${fx} ${my+13} ${fx+8} ${my-1}Z" fill="#d9566c" ${LN(3.5)} />`.replace('fill="none" ','')+`<ellipse cx="${fx}" cy="${my+6}" rx="4" ry="2.6" fill="#ff9db0"/>`; break;
-    case 'oh': s+=`<ellipse cx="${fx}" cy="${my+3}" rx="5" ry="6" fill="#d9566c" stroke="${EYE}" stroke-width="3.5"/>`; break;
-    default: s+=`<path d="M${fx-6} ${my} q6 7 12 0" ${LN()}/>`;
+  let my=(R>8?y+.3*R:y)+(S.mdy||0);
+  if(S.beak){my=y+1.25*R;s+=`<path d="M${fx-1.1*R} ${y-.5*R} Q${fx} ${y-.9*R} ${fx+1.1*R} ${y-.5*R} Q${fx+.4*R} ${y+.7*R} ${fx} ${y+.7*R} Q${fx-.4*R} ${y+.7*R} ${fx-1.1*R} ${y-.5*R}Z" fill="${S.beak}" stroke="${INK}" stroke-width="${Math.max(1.6,.28*k*2).toFixed(2)}" stroke-linejoin="round"/>`}
+  const w=(R>8?R*.5:R*.9)*(S.fangs?1.25:1);
+  const open=f.mouth==='offen'||f.mouth==='oh';
+  let fangs='';
+  if(S.fangs){const q=(R>8?.5*R:.8*R)*1.3;let pts;switch(f.mouth){case 'w':pts=[[fx-1.1*w,my+.02*w],[fx+1.1*w,my+.02*w]];break;case 'offen':pts=[[fx-.5*w,my+.08*R],[fx+.5*w,my+.08*R]];break;case 'oh':pts=[[fx-.24*R,my-.2*R],[fx+.24*R,my-.2*R]];break;default:pts=[[fx-.78*q,my+.24*q],[fx+.78*q,my+.24*q]]}
+    const fw=.22*R,fh=.4*R,top=open?-1.5:.6;fangs=pts.map(([x,yy])=>`<path d="M${(x-fw).toFixed(2)} ${(yy+top).toFixed(2)} L${(x+fw).toFixed(2)} ${(yy+top).toFixed(2)} Q${(x+fw*.45).toFixed(2)} ${(yy+fh*.75).toFixed(2)} ${(x+.12*R).toFixed(2)} ${(yy+fh).toFixed(2)} Q${x.toFixed(2)} ${(yy+fh*1.15).toFixed(2)} ${(x-.12*R).toFixed(2)} ${(yy+fh).toFixed(2)} Q${(x-fw*.45).toFixed(2)} ${(yy+fh*.75).toFixed(2)} ${(x-fw).toFixed(2)} ${(yy+top).toFixed(2)}Z" fill="#FFFFFF" stroke="none"/>`).join('')}
+  if(S.fangs&&!open){s+=`<g id="bat-mouth"><polygon points="${fx-10.4},${my+2.6} ${fx-6.4},${my+2.6} ${fx-8.4},${my+7.4}" fill="#FFFFFF" stroke="none"/><polygon points="${fx+6.4},${my+2.6} ${fx+10.4},${my+2.6} ${fx+8.4},${my+7.4}" fill="#FFFFFF" stroke="none"/><path d="M${fx-12} ${my} Q${fx-6} ${my+6} ${fx} ${my} Q${fx+6} ${my+6} ${fx+12} ${my}" fill="none" stroke="#3B2820" stroke-width="3.4" stroke-linecap="round"/></g>`}
+  if(!(S.fangs&&!open))switch(f.mouth){
+    case 'w': s+=`<path d="M${fx-w} ${my} q${w/2} ${w*.75} ${w} 0 q${w/2} ${w*.75} ${w} 0" ${ln}/>`; break;
+    case 'offen': s+=`<path d="M${fx-w} ${my-.1*R} Q${fx} ${my+1.6*R} ${fx+w} ${my-.1*R}Z" fill="#d9566c" stroke="#3B2820" stroke-width="${lw}" stroke-linejoin="round"/>`; break;
+    case 'oh': s+=`<ellipse cx="${fx}" cy="${my+.3*R}" rx="${.55*R}" ry="${.7*R}" fill="#d9566c" stroke="#3B2820" stroke-width="${lw}"/>`; break;
+    default: {const q=(R>8?.5*R:.8*R)*(S.fangs?1.3:1);s+=`<path d="M${fx-q} ${my} q${q} ${q*1.1} ${2*q} 0" ${ln}/>`}
   }
-  if(S.fs)return `<g transform="translate(${fx} ${fy}) scale(${S.fs}) translate(${-fx} ${-fy})">${s}</g>`;
+  if(open)s+=fangs;
+  if(S.nose&&!S.beak){const nr=R>8?.36:.42;s+=`<ellipse cx="${fx}" cy="${(S.fangs?my-7.5:S.mdy?my-.5*R:R>8?y-.08*R:my-.55*R).toFixed(2)}" rx="${(nr*R).toFixed(2)}" ry="${(nr*.75*R).toFixed(2)}" fill="${S.nose}"/>`}
+  if(S.fs)return `<g transform="translate(${fx} ${y}) scale(${S.fs}) translate(${-fx} ${-y})">${s}</g>`;
   return s;
 }
 function flower(x,y,c){let s='';for(let i=0;i<5;i++){const a=i*Math.PI*2/5;s+=`<circle cx="${(x+7*Math.cos(a)).toFixed(1)}" cy="${(y+7*Math.sin(a)).toFixed(1)}" r="6.5" fill="${c}" ${O(2.5)}/>`}return s+`<circle cx="${x}" cy="${y}" r="5" fill="#ffcf3d" ${O(2.5)}/>`}
@@ -911,7 +958,7 @@ function kopf(f,S){
   return '';
 }
 function brille(f,S){
-  const [fx,fy]=S.f,L=fx-22,R=fx+22;
+  const E=eyeLine(S),fx=E.fx,fy=E.y,L=fx-E.ed,R=fx+E.ed;
   switch(f.brille){
     case 'rund': return `<circle cx="${L}" cy="${fy}" r="16" fill="#fff" fill-opacity=".25" stroke="${INK}" stroke-width="3.5"/><circle cx="${R}" cy="${fy}" r="16" fill="#fff" fill-opacity=".25" stroke="${INK}" stroke-width="3.5"/><path d="M${fx-6} ${fy-3} q6 -5 12 0" ${LN(3.5,INK)}/>`;
     case 'herz': return heart(L,fy,19,'#3b2340','#ff6f9c',3.5)+heart(R,fy,19,'#3b2340','#ff6f9c',3.5)+`<path d="M${fx-6} ${fy-4} q6 -4 12 0" ${LN(3.5,'#ff6f9c')}/><circle cx="${L-6}" cy="${fy-5}" r="3" fill="#fff" opacity=".7"/><circle cx="${R-6}" cy="${fy-5}" r="3" fill="#fff" opacity=".7"/>`;
@@ -986,7 +1033,7 @@ function pickSticker(list){
 /* ---------- state ---------- */
 const KEY='shakashaka-v1';
 const MAXP=6;
-const FIGS0=[['katze','pfirsich','schleife','none','Mimi'],['hase','rosa','blumen','none','Hoppel'],['pinguin','nacht','none','fliege','Pingu'],['hund','sand','none','none','Wuffi'],['tiger','orange','none','none','Tigi'],['einhorn','weiss','none','none','Glitzi']];
+const FIGS0=[['katze','creme','schleife','none','Mimi'],['held','himmel','none','none','Blitz'],['hase','weiss','blumen','none','Hoppel'],['dino','avocado','none','none','Rexi'],['heldin','lila','none','none','Stella'],['roboter','orange','none','none','Robo']];
 function newPerson(i){const f=FIGS0[i%FIGS0.length];return {name:'Person '+(i+1),fig:{shape:f[0],pal:f[1],eyes:'glitzer',mouth:i%2?'laecheln':'w',cheeks:'rosa',kopf:f[2],brille:'none',gewand:f[3],fname:f[4]},stickers:[],earned:{}}}
 const firstRun=(()=>{try{return !localStorage.getItem('shakashaka-v1')}catch(e){return false}})();
 function defaults(){return {kids:[
@@ -1564,7 +1611,7 @@ function toothFriend(z){
   return s;
 }
 function figBrush(){return `<g id="fbr"><g class="scrub">
-  <circle class="foam" cx="-6" cy="-24" r="6"/><circle class="foam f2" cx="16" cy="-28" r="5"/><circle class="foam f3" cx="-14" cy="-10" r="4.5"/>
+  <circle class="foam" cx="24" cy="-27" r="6"/><circle class="foam f2" cx="12" cy="-31" r="5"/><circle class="foam f3" cx="34" cy="-22" r="4.5"/>
   <rect x="22" y="-4.5" width="66" height="9" rx="4.5" fill="#7fd3f5" ${O(3)}/>
   <rect x="0" y="-6" width="28" height="12" rx="5" fill="#7fd3f5" ${O(3)}/>
   <g fill="#fff" stroke="${INK}" stroke-width="2"><rect x="3" y="-17" width="6" height="11" rx="2"/><rect x="11" y="-17" width="6" height="11" rx="2"/><rect x="19" y="-17" width="6" height="11" rx="2"/></g>
@@ -1612,9 +1659,9 @@ const now=()=>performance.now()/1000;
 async function wake(){try{if('wakeLock' in navigator)lock=await navigator.wakeLock.request('screen')}catch(e){}}
 function unwake(){try{lock&&lock.release()}catch(e){}lock=null}
 function brushOverlay(f){
-  const Sh=shapeOf(f.shape);let [fx,fy]=Sh.f, my=Sh.mo||fy+14;if(f.mpt&&Sh.custom){fx=f.mpt[0];my=f.mpt[1]}
-  return `<g class="brushg"><circle class="foam" cx="${fx-26}" cy="${my+8}" r="6"/><circle class="foam f2" cx="${fx+40}" cy="${my-16}" r="5"/><circle class="foam f3" cx="${fx-36}" cy="${my-6}" r="4.5"/>
-   <g transform="translate(${fx+6} ${my+6}) rotate(-16)"><g class="scrub">
+  let [fx,my]=mouthPt(f);
+  return `<g class="brushg"><circle class="foam" cx="${fx-9}" cy="${my+15}" r="5"/><circle class="foam f2" cx="${fx+3}" cy="${my+18}" r="4"/><circle class="foam f3" cx="${fx-17}" cy="${my+10}" r="3.5"/>
+   <g transform="translate(${fx+2} ${my-1}) rotate(45) scale(.62,-.62) translate(-14 0)"><g class="scrub">
     <rect x="22" y="-4.5" width="58" height="9" rx="4.5" fill="#7fd3f5" ${O(3)}/>
     <rect x="0" y="-6" width="28" height="12" rx="5" fill="#7fd3f5" ${O(3)}/>
     <g fill="#fff" stroke="${INK}" stroke-width="2"><rect x="3" y="-17" width="6" height="11" rx="2"/><rect x="11" y="-17" width="6" height="11" rx="2"/><rect x="19" y="-17" width="6" height="11" rx="2"/></g>
@@ -1645,11 +1692,11 @@ function finishZone(z){
 let phase='fig';
 function showScene(w){phase=w;const a=$('#figscene'),b=$('#tf');if(a)a.classList.toggle('off',w!=='fig');if(b)b.classList.toggle('off',w!=='tooth')}
 function rebuildTooth(z){const t=$('#tfin');if(t)t.innerHTML=toothFriend(z);mood='meh';const zs=$('#zsp');if(zs)zs.innerHTML=''}
+function mouthPt(f){const Sh=shapeOf(f.shape);if(f.mpt&&Sh.custom)return [f.mpt[0],f.mpt[1]];const E=eyeLine(Sh);return [E.fx,(E.R>8?E.y+.3*E.R:E.y)+(Sh.mdy||0)]}
 function placeFigBrush(z){
-  const f=kid().fig,Sh=shapeOf(f.shape);let [fx,fy]=Sh.f,my=Sh.mo||fy+14;if(f.mpt&&Sh.custom){fx=f.mpt[0];my=f.mpt[1]}
-  const T=[`translate(${fx-6} ${my-2}) rotate(20) scale(-1,1)`,`translate(${fx-14} ${my-2})`,`translate(${fx+6} ${my-2}) rotate(-20)`,
-           `translate(${fx+6} ${my+5}) rotate(20) scale(1,-1)`,`translate(${fx-14} ${my+7}) scale(1,-1)`,`translate(${fx-6} ${my+5}) rotate(-20) scale(-1,-1)`];
-  const b=$('#fbr');if(b)b.setAttribute('transform',T[z]);
+  const f=kid().fig,[fx,my]=mouthPt(f);
+  const D=[[-2,-1],[0,-1],[2,-1],[-2,1],[0,1],[2,1]][z]||[0,0];
+  const b=$('#fbr');if(b)b.setAttribute('transform',`translate(${fx+2+D[0]} ${my-1+D[1]}) rotate(45) scale(.62,-.62) translate(-14 0)`);
 }
 function nextZone(z){
   swapping=true;swapT.forEach(clearTimeout);
