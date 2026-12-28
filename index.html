@@ -1,11 +1,11 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Shaka Shaka</title>
+<title>Shakalaka</title>
 <meta name="description" content="Zähneputzen mit deiner Lieblingsmusik: genau 2 Minuten, süße Kawaii-Figuren und Sticker zum Sammeln.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://agludo.github.io/shakashaka/">
-<meta property="og:title" content="Shaka Shaka">
-<meta property="og:description" content="Shakalaka – Zähneputzen zu deiner Lieblingsmusik! Genau 2 Minuten, süße Kawaii-Figuren und Sticker zum Sammeln.">
-<meta property="og:image" content="https://agludo.github.io/shakashaka/og-image.jpg">
+<meta property="og:url" content="https://agludo.github.io/shakalaka/">
+<meta property="og:title" content="Shakalaka">
+<meta property="og:description" content="Zähneputzen zu deiner Lieblingsmusik! Genau 2 Minuten, süße Kawaii-Figuren und Sticker zum Sammeln.">
+<meta property="og:image" content="https://agludo.github.io/shakalaka/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="de_AT">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="Shaka Shaka">
+<meta name="apple-mobile-web-app-title" content="Shakalaka">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#bfe3e2">
@@ -72,6 +72,7 @@ h1,h2,h3{font-family:var(--display); margin:0; line-height:1.1; text-wrap:balanc
 /* home */
 .hero{text-align:center; display:flex; flex-direction:column; gap:4px; padding-top:6px}
 .hero h1{font-size:clamp(2.4rem,7vw,3.6rem); font-weight:800; letter-spacing:-.01em}
+.hero h1.rim span{text-shadow:2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,3px 0 0 #fff,-3px 0 0 #fff,0 3px 0 #fff,0 -3px 0 #fff}
 .hero p{margin:0; font-weight:800; color:var(--muted); font-size:1.15rem}
 .kids{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),300px)); justify-content:center; gap:22px}
 .kidcard{display:flex; flex-direction:column; align-items:center; gap:8px; padding:18px 14px 20px}
@@ -405,6 +406,32 @@ body[data-b="run"] .figdance{animation:dance .9s ease-in-out infinite}
   .pform .two{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+
+/* ===== Stil „leicht & luftig“ ===== */
+.card{background:#fff; border:none; border-radius:26px; box-shadow:0 10px 28px rgba(31,90,96,.16)}
+.big{border:none; box-shadow:0 6px 16px rgba(74,46,42,.18)}
+.big.primary{box-shadow:0 6px 16px rgba(232,67,107,.30)}
+.big:active{transform:translateY(2px)}
+.iconbtn{border:none; background:#fff; box-shadow:0 6px 16px rgba(31,90,96,.16)}
+.infolink{border:none; background:#fff; box-shadow:0 6px 16px rgba(31,90,96,.14)}
+.hero h1{font-size:clamp(3.6rem,17vw,5rem); line-height:1}
+.hero p{font-size:1.15rem !important; margin-top:4px}
+.homeq{text-align:center; font-size:1.3rem; margin-top:10px; color:#24507e}
+.kids{grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+.kids:has(> :only-child){grid-template-columns:minmax(0,260px); justify-content:center}
+.kidcard{padding:14px 10px 16px}
+.kidcard svg.fig{width:100%}
+.kidcard .kname{font-size:1.45rem}
+.kidcard:active{transform:translateY(2px); box-shadow:0 4px 12px rgba(31,90,96,.16)}
+.musiccard{padding:12px 14px; gap:12px; flex-wrap:nowrap; border-radius:99px; margin-top:8px; background:#fff}
+.musiccard .mc-art{width:46px; height:46px}
+.musiccard .mc-text strong{white-space:nowrap; font-size:1.15rem}
+.musiccard{gap:10px}
+.musiccard .mc-text{flex:1 1 auto}
+.musiccard .mc-text strong{font-size:1.2rem}
+#mc-sub{display:none}
+#mc-btn{flex:0 0 auto; font-size:1rem; padding:10px 16px; border-radius:99px}
+@media (max-width:520px){#mc-btn{flex:0 0 auto}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -429,16 +456,16 @@ body[data-b="run"] .figdance{animation:dance .9s ease-in-out infinite}
   <section class="view" id="v-home">
     <div class="hero">
       <span class="hnote hn1" data-note="0" data-c="#ff5c8a"></span><span class="hnote hn2" data-note="1" data-c="#7fd3f5"></span><span class="hnote hn3" data-note="1" data-c="#ffc93c"></span><span class="hnote hn4" data-note="0" data-c="#b98cf5"></span>
-      <h1>Shaka Shaka</h1>
-      <p style="font-family:var(--display);font-size:1.5rem;color:var(--berry)">Shakalaka – Zähneputzen zu deiner Lieblingsmusik!</p>
+      <h1 class="rim" aria-label="Shakalaka"><span style="color:#e8436b">S</span><span style="color:#f07a2a">h</span><span style="color:#8a52c9">a</span><span style="color:#2f7fd0">k</span><span style="color:#e8436b">a</span><span style="color:#f07a2a">l</span><span style="color:#23875f">a</span><span style="color:#8a52c9">k</span><span style="color:#2f7fd0">a</span></h1>
+      <p style="font-family:var(--display);font-size:1.5rem;color:#24507e">Zähneputzen zu deiner Lieblingsmusik!</p>
     </div>
+    <h2 class="homeq">Wer putzt jetzt?</h2>
+    <div class="kids" id="kids"></div>
     <div class="musiccard card" id="musiccard">
       <div class="mc-art"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#3a2a3f"/><circle cx="22" cy="22" r="14" fill="none" stroke="#5c4766" stroke-width="2"/><circle cx="22" cy="22" r="7" fill="#ff5c8a"/><circle cx="22" cy="22" r="2" fill="#fffaf3"/><path d="M10 14 a14 14 0 0 1 8 -6" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-      <div class="mc-text"><strong>Deine Musik, deine 2 Minuten <button class="infobtn" data-info="songs" aria-label="Mehr zu eigenen Liedern">i</button></strong><span id="mc-sub"></span><span class="mc-songs" id="mc-songs"></span><span id="hsong-msg" aria-live="polite" style="color:var(--mint)"></span></div>
-      <label class="big primary" id="mc-btn" for="h-song">♪ Lieder hinzufügen<input type="file" id="h-song" multiple hidden></label>
+      <div class="mc-text"><strong>Deine Musik <button class="infobtn" data-info="songs" aria-label="Mehr zu eigenen Liedern">i</button></strong><span id="mc-sub"></span><span class="mc-songs" id="mc-songs"></span><span id="hsong-msg" aria-live="polite" style="color:var(--mint)"></span></div>
+      <label class="big primary" id="mc-btn" for="h-song">♪ Hinzufügen<input type="file" id="h-song" multiple hidden></label>
     </div>
-    <h2 style="text-align:center;font-size:1.6rem;margin-top:6px">Wer putzt jetzt? Tippe auf deine Figur.</h2>
-    <div class="kids" id="kids"></div>
     <p class="hint" id="cloudhint" hidden>Sticker und Figuren werden in deinem Claude-Konto gespeichert.</p>
     <button class="infolink" data-info="app">i&nbsp; So funktioniert die App</button>
     <p class="hint" id="namehint">Tipp für Eltern: Namen im Eltern-Bereich eintragen.</p>
@@ -789,8 +816,8 @@ const SHAPES={
   <ellipse cx="70" cy="44" rx="12" ry="5" fill="#fff" opacity=".35" transform="rotate(-25 70 44)"/>`},
  hase:{n:'Hase',pal:'weiss',nose:'#f28ca0',er:10.4,ed:28,ey:0,f:[100,100],top:[100,44],neck:[100,140],draw:(m,d,l)=>`
   ${SIT2(m,d,null)}
-  <ellipse cx="76" cy="34" rx="15" ry="34" fill="${m}" ${O()} transform="rotate(-8 76 34)"/><ellipse cx="124" cy="34" rx="15" ry="34" fill="${m}" ${O()} transform="rotate(8 124 34)"/>
-  <ellipse cx="76" cy="36" rx="7" ry="23" fill="#ffc2cf" transform="rotate(-8 76 36)"/><ellipse cx="124" cy="36" rx="7" ry="23" fill="#ffc2cf" transform="rotate(8 124 36)"/>
+  <ellipse cx="78" cy="40" rx="15" ry="31" fill="${m}" ${O()} transform="rotate(-8 78 40)"/><ellipse cx="122" cy="40" rx="15" ry="31" fill="${m}" ${O()} transform="rotate(8 122 40)"/>
+  <ellipse cx="78" cy="42" rx="7" ry="21" fill="#ffc2cf" transform="rotate(-8 78 42)"/><ellipse cx="122" cy="42" rx="7" ry="21" fill="#ffc2cf" transform="rotate(8 122 42)"/>
   <path d="M100 42 C138 42 162 62 162 94 C162 126 136 140 100 140 C64 140 38 126 38 94 C38 62 62 42 100 42Z" fill="${m}" ${O()}/>
   <ellipse cx="74" cy="60" rx="12" ry="5" fill="#fff" opacity=".6" transform="rotate(-25 74 60)"/>`},
  baer:{n:'Bär',pal:'braun',nose:EYE,er:10.4,ed:28,ey:0,f:[100,92],top:[100,30],neck:[100,134],draw:(m,d,l)=>`
@@ -2090,7 +2117,7 @@ R.print=async(keep)=>{
   const K=1.6,W=Math.round(1240*K),H=Math.round(1754*K),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,W,H);
   x.fillStyle='#4a2e2a';x.textAlign='center';x.font=`800 ${Math.round(56*K)}px "Baloo 2","Trebuchet MS",sans-serif`;x.fillText(k.name+'s Sticker',W/2,Math.round(100*K));
-  x.font=`700 ${Math.round(24*K)}px Nunito,sans-serif`;x.fillStyle='#7d625c';x.fillText('Shaka Shaka · Albumseite '+(prPage+1),W/2,Math.round(140*K));
+  x.font=`700 ${Math.round(24*K)}px Nunito,sans-serif`;x.fillStyle='#7d625c';x.fillText('Shakalaka · Albumseite '+(prPage+1),W/2,Math.round(140*K));
   const n=list.length,mX=Math.round(70*K),top=Math.round(175*K),bot=Math.round(60*K),aW=W-2*mX,aH=H-top-bot;
   let cols=1,rows=n,cell=0;
   for(let cc=1;cc<=10;cc++){const rr=Math.ceil(n/cc),ce=Math.min(aW/cc,aH/rr)*.92;if(ce>cell){cell=ce;cols=cc;rows=rr}}
@@ -2263,8 +2290,8 @@ function renderHomeMusic(){
   const sub=$('#mc-sub'),list=$('#mc-songs'),lb=$('#mc-btn');if(!sub||!lb)return;
   if(OWN.length){sub.textContent=(OWN.length===1?'1 Lied ist bereit.':OWN.length+' Lieder sind bereit.')+' Beim Putzen läuft eure Musik.';
     list.innerHTML=OWN.slice(0,4).map(s=>`<span class="mc-chip">♪ ${esc(s.name)}</span>`).join('')+(OWN.length>4?`<span class="mc-chip">+${OWN.length-4}</span>`:'');
-    lb.firstChild.textContent='♪ Mehr Lieder'}
-  else{sub.textContent='Lade deine Lieblingslieder hoch, zum Beispiel MP3, M4A oder MP4. Die App macht daraus automatisch 2-Minuten-Putzlieder.';list.innerHTML='';lb.firstChild.textContent='♪ Lieder hinzufügen'}
+    lb.firstChild.textContent='♪ Mehr'}
+  else{sub.textContent='Lade deine Lieblingslieder hoch, zum Beispiel MP3, M4A oder MP4. Die App macht daraus automatisch 2-Minuten-Putzlieder.';list.innerHTML='';lb.firstChild.textContent='♪ Hinzufügen'}
 }
 $('#songlist').addEventListener('click',async e=>{
   const p=e.target.closest('[data-play]');
@@ -2313,7 +2340,7 @@ function confetti(c){
 }
 
 const INFO={
- app:['So funktioniert die App',`<p>„Shaka Shaka“ ist das japanische Geräusch der Zahnbürste beim Schrubben.</p>
+ app:['So funktioniert die App',`<p>„Shaka shaka“ ist das japanische Geräusch der Zahnbürste beim Schrubben. Mit Musik wird daraus: Shakalaka!</p>
 <p>Kinder (und gern auch Eltern) putzen 2 Minuten lang zusammen mit ihrer eigenen kawaii Figur. Danach gibt es einen Sticker fürs Album.</p>
 <ul><li><b>Deine Musik:</b> Eigene Lieblingslieder hochladen. Jedes Lied wird automatisch auf genau 2 Minuten Putzzeit zugeschnitten, mit weichem Ein- und Ausblenden.</li>
 <li><b>Zähne putzen:</b> Die App zeigt, welche Zähne gerade dran sind. Das Lied läuft genau so lange wie die Putzzeit.</li>
@@ -2348,7 +2375,7 @@ const INFO={
 <li><b>Sticker bis zum goldenen Zahn:</b> So viele Sticker passen auf eine Albumseite. Ist sie voll, gibt es einen goldenen Zahn.</li>
 <li><b>Sticker verwalten:</b> Mit „+1“ einen Sticker nachtragen, zum Beispiel wenn ohne App geputzt wurde. Mit „−1“ den letzten wieder wegnehmen.</li>
 <li>Alle Sticker einer Person löschen geht oben bei „Wer putzt mit?“.</li></ul>`],
- songs:['Eigene Lieder',`<ul><li>„Lieder hinzufügen“ antippen und eine oder mehrere Musikdateien wählen. Am Handy findest du sie meist unter „Dateien“.</li>
+ songs:['Eigene Lieder',`<ul><li>Bei „Deine Musik“ auf „♪ Hinzufügen“ tippen (oder im Eltern-Bereich auf „Lieder hinzufügen“) und eine oder mehrere Musikdateien wählen. Am Handy findest du sie meist unter „Dateien“.</li>
 <li><b>Diese Formate gehen:</b> MP3, M4A (zum Beispiel aus dem iTunes Store), AAC, WAV, OGG, FLAC und auch MP4-Videos. Bei Videos nimmt die App nur den Ton. Am schnellsten und zuverlässigsten sind MP3 und M4A, große Videos brauchen am Handy länger.</li>
 <li><b>Wo bekomme ich Lieder?</b> Legal und ohne Kopierschutz zum Beispiel im iTunes Store oder bei Amazon als MP3-Download, meist um 1 € pro Lied. Am einfachsten am Computer kaufen, dann liegt das Lied als Datei bereit.</li>
 <li>Lieder über 2 Minuten kürzt die App auf die mittleren 2 Minuten, mit weichem Ein- und Ausblenden.</li>
@@ -2384,7 +2411,7 @@ $('#bk-save').addEventListener('click',async()=>{
     const figs=[];for(const id of Object.keys(CUST))figs.push(await pack(CUST[id].rec));
     const data={app:'shakashaka',version:1,created:new Date().toISOString(),state:S,songs,figs};
     const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
-    const d=new Date(),nm='ShakaShaka-Sicherung-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';
+    const d=new Date(),nm='Shakalaka-Sicherung-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';
     await (await ensureDL()).save({filename:nm,data:blob});
     bkMsg('Gespeichert als „'+nm+'“. Die Datei ist jetzt in deinen Downloads bzw. Dateien.');
   }catch(e){bkMsg('Die Sicherung konnte nicht gespeichert werden. Bitte nochmal versuchen.',true)}
@@ -2400,7 +2427,7 @@ $('#bk-file').addEventListener('change',async e=>{
     d._mode=bkMode(d);
     $('#bk-ask').textContent=info+(d._mode==='merge'?'Sie wird mit diesem Gerät zusammengelegt: Neue Sticker, Lieder und Figuren kommen dazu, nichts geht verloren. Jetzt laden?':d._mode==='fresh'?'Jetzt laden?':'Achtung: Die Personen sind andere als auf diesem Gerät. Die Sicherung ersetzt darum alles, was jetzt hier ist. Wirklich laden?');
     $('#bk-confirm').hidden=false;bkMsg('');
-  }catch(err){bkData=null;bkMsg('Das ist keine Shaka-Shaka-Sicherung. Bitte die Datei „ShakaShaka-Sicherung-….json“ wählen.',true)}
+  }catch(err){bkData=null;bkMsg('Das ist keine Shakalaka-Sicherung. Bitte die Datei „Shakalaka-Sicherung-….json“ wählen.',true)}
 });
 $('#bk-no').addEventListener('click',()=>{bkData=null;$('#bk-confirm').hidden=true});
 function bkMode(d){
